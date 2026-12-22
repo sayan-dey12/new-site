@@ -1,7 +1,7 @@
 export default function HeroText() {
   return (
     <div className="space-y-6">
-      <p className="font-mono text-accent text-sm">
+      <p className="font-architect text-accent text-md">
         Full-Stack Developer • AI & Systems
       </p>
 

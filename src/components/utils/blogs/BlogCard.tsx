@@ -53,11 +53,11 @@ export default function BlogCard({
             • {blog.readingTime || "5 min read"}
           </p>
 
-          <CardTitle className="line-clamp-2">
+          <CardTitle className="line-clamp-2 font-sans font-semibold">
             {blog.title}
           </CardTitle>
 
-          <CardDescription className="line-clamp-4">
+          <CardDescription className="line-clamp-4 font-patrick-hand text-md">
             {blog.excerpt}
           </CardDescription>
         </CardHeader>
