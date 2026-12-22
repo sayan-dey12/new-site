@@ -71,7 +71,7 @@ export default function AboutPage() {
             About Me
           </h1>
 
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg font-handwriting">
+          <p className="text-muted-foreground max-w-2xl mx-auto text-xl font-handwriting">
             I&apos;m a developer focused on building real-world products — combining full-stack engineering,
             system design, and AI to create scalable and useful applications.
           </p>
@@ -127,7 +127,7 @@ export default function AboutPage() {
 
         {/* 🛠️ TECH STACK */}
         <div className="space-y-6">
-          <h2 className="text-xl sm:text-2xl font-semibold font-handwriting">
+          <h2 className="text-xl sm:text-2xl font-semibold font-architect">
             Tech I Work With
           </h2>
 

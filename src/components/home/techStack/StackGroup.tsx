@@ -11,7 +11,7 @@ export default function StackGroup({ category, items }: Props) {
         {category}
       </h3>
 
-      <div className="flex flex-wrap gap-2 font-handwriting font-bold">
+      <div className="flex flex-wrap gap-2 font-mono font-bold">
         {items.map((tech) => (
           <span
             key={tech}
