@@ -6,7 +6,7 @@ export default function HeroText() {
         Full-Stack Developer • AI & Systems
       </p>
 
-      <h1 className="text-2xl md:text-5xl font-bold leading-tight tracking-tight">
+      <h1 className="text-2xl md:text-5xl font-handwriting leading-tight tracking-tight">
         Sayan Dey
         <br />
         <span className="text-muted-foreground">
@@ -14,7 +14,7 @@ export default function HeroText() {
         </span>
       </h1>
 
-      <p className="text-muted-foreground max-w-lg text-base md:text-lg">
+      <p className="text-muted-foreground font-jetbrains max-w-lg text-base md:text-lg">
         I build real-world applications using MERN, Next.js, and modern AI tools —
         focusing on backend systems, agent-based workflows, and real-time features.
       </p>

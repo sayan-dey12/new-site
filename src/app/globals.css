@@ -7,6 +7,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-patrick-hand: var(--font-patrick);
+  --font-kalam-hand: var(--font-kalam);
+  --font-architect: var(--font-architects);
   --font-sans: var(--font-inter);
   --font-handwriting: var(--font-caveat);
   --font-mono: var(--font-jetbrains);
