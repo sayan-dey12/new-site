@@ -1,24 +1,25 @@
 export default function HeroText() {
   return (
     <div className="space-y-6">
-
-      <p className="text-accent font-semibold text-sm tracking-wide">
+      <p className="font-mono text-accent text-sm">
         Full-Stack Developer • AI & Systems
       </p>
 
-      <h1 className="text-2xl md:text-5xl font-handwriting leading-tight tracking-tight">
-        Sayan Dey
-        <br />
-        <span className="text-muted-foreground">
+      <div className="space-y-2">
+        <h1 className="font-kalam-hand text-5xl md:text-7xl font-bold leading-none">
+          Sayan Dey
+        </h1>
+
+        <p className="font-kalam-hand text-3xl md:text-5xl font-normal leading-tight text-muted-foreground">
           Building scalable systems & AI applications
-        </span>
-      </h1>
+        </p>
+      </div>
 
-      <p className="text-muted-foreground font-jetbrains max-w-lg text-base md:text-lg">
-        I build real-world applications using MERN, Next.js, and modern AI tools —
-        focusing on backend systems, agent-based workflows, and real-time features.
+      <p className="font-patrick-hand text-lg md:text-2xl text-muted-foreground max-w-lg leading-relaxed">
+        I build real-world applications using MERN, Next.js,
+        and modern AI tools — focusing on backend systems,
+        agent-based workflows, and real-time features.
       </p>
-
     </div>
   );
 }
