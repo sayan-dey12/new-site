@@ -7,7 +7,7 @@ export default function LatestPreview({latest}: {latest?: { title: string; slug:
         {latest && (
           <Link
             href={`/blog/${latest.slug}`}
-            className="group flex items-center gap-3 justify-center mt-5 
+            className="font-handwriting group flex items-center gap-3 justify-center mt-5 
                        bg-primary border border-border 
                        shadow-md hover:shadow-2xl rounded-full px-4 py-2 transition"
           >

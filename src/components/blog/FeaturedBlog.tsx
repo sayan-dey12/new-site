@@ -30,16 +30,16 @@ export default function FeaturedBlog({ blog }: { blog: BlogListItem }) {
         </div>
 
         <div className="absolute bottom-0 left-0 p-6 z-20 w-full">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight line-clamp-2">
+          <h2 className="font-architect text-2xl sm:text-3xl font-bold text-white leading-tight line-clamp-2">
             {blog.title}
           </h2>
 
-          <div className="mt-2 text-sm text-white/80">
+          <div className="font-architect mt-2 text-sm text-white/80">
             {blog.authorName || "Admin"} • {blog.readingTime || "5 min read"} •{" "}
             {new Date(blog.createdAt).toLocaleDateString()}
           </div>
 
-          <p className="mt-2 text-white/90 text-sm line-clamp-2">
+          <p className="font-patrick-hand mt-2 text-white/90 text-sm line-clamp-2">
             {blog.excerpt}
           </p>
         </div>

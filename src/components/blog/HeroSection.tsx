@@ -24,10 +24,10 @@ export default async function HeroBlogs({latest} : HeroBlogsProps){
                 p-8 sm:p-12 mb-8">
             <div className="relative max-w-3xl mx-auto text-center">
                 <h1
-                    className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
+                    className="font-architect text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
                     Discover insights in Web Development, AI & Engineering</h1>
                 <p
-                className="text-sm sm:text-base text-secondary-foreground">Tutorials, deep dives, and practical engineering content crafted for builders.</p>
+                className="font-handwriting text-lg text-secondary-foreground">Tutorials, deep dives, and practical engineering content crafted for builders.</p>
                 <LatestPreview latest={latest}/>
             </div>
         </section>
