@@ -63,7 +63,7 @@ export default function FeaturedAIProjectCard({
 
               <div className="flex gap-2 mb-3 flex-wrap">
 
-                <Badge variant="secondary">
+                <Badge variant="secondary" className="font-sans">
                   {aiElement.category}
                 </Badge>
 
@@ -90,7 +90,7 @@ export default function FeaturedAIProjectCard({
             {/* Highlight */}
 
             {aiElement.blog && (
-              <Link href={aiElement.blog} className="text-sm text-muted-foreground mt-4">
+              <Link href={aiElement.blog} className="text-sm text-muted-foreground font-sans mt-4">
                  <p>Blog Link</p>
               </Link>
             )}
