@@ -14,11 +14,11 @@ export default function ConnectPage() {
 
         {/* 🔥 Heading */}
         <div className="space-y-4">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
+          <h1 className="font-architect text-3xl sm:text-4xl font-bold tracking-tight">
             Stay in Touch
           </h1>
 
-          <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto">
+          <p className="font-patrick-hand text-muted-foreground text-lg max-w-xl mx-auto">
             Drop your email and I’ll get back to yo          </p>
         </div>
 
@@ -26,7 +26,7 @@ export default function ConnectPage() {
         <ContactCard />
 
         {/* 🔒 Trust Line */}
-        <p className="text-sm text-muted-foreground">
+        <p className="text-lg font-patrick-hand text-muted-foreground">
           No spam. Just meaningful conversations.
         </p>
 

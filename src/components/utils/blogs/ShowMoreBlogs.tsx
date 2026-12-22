@@ -59,7 +59,7 @@ export default function ShowMoreBlogs({
       {hasMore && (
         <div className="flex justify-center">
           <Button
-            className="bg-card shadow-md border border-border"
+            className="font-mono bg-card shadow-md border border-border"
             onClick={handleShowMore}
             disabled={loading}
           >
