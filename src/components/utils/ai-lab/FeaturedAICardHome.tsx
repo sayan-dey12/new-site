@@ -76,7 +76,7 @@ export default function FeaturedAIProjectCard({
               {/* Title clickable */}
 
               <Link href={`/ai-lab/${aiElement.slug}`}>
-                <CardTitle className="text-2xl font-kalam-hand hover:underline">
+                <CardTitle className="text-2xl font-architect hover:underline">
                   {aiElement.title}
                 </CardTitle>
               </Link>

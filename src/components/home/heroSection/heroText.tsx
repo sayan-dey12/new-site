@@ -6,11 +6,11 @@ export default function HeroText() {
       </p>
 
       <div className="space-y-2">
-        <h1 className="font-kalam-hand text-5xl md:text-7xl font-bold leading-none">
+        <h1 className="font-architect text-5xl md:text-7xl font-bold leading-none">
           Sayan Dey
         </h1>
 
-        <p className="font-kalam-hand text-3xl md:text-5xl font-normal leading-tight text-muted-foreground">
+        <p className="font-architect text-3xl md:text-5xl font-normal leading-tight text-muted-foreground">
           Building scalable systems & AI applications
         </p>
       </div>

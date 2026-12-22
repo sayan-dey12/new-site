@@ -7,11 +7,11 @@ export default function StackGroup({ category, items }: Props) {
   return (
     <div className="space-y-4">
 
-      <h3 className="font-semibold font-kalam-hand text-lg">
+      <h3 className="font-semibold font-architect text-lg">
         {category}
       </h3>
 
-      <div className="flex flex-wrap gap-2 font-architect">
+      <div className="flex flex-wrap gap-2 font-handwriting font-bold">
         {items.map((tech) => (
           <span
             key={tech}

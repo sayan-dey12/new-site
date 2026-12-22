@@ -25,6 +25,7 @@ export default function ViewAllButton({ href, label }: ViewAllButtonProps) {
         hover:bg-card/80
         hover:gap-4
         hover:shadow-lg
+        font-handwriting
         "
       >
         {label}
