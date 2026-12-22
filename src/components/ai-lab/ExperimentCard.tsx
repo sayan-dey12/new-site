@@ -38,7 +38,7 @@ export default function ExperimentCard({
 
       <CardHeader>
 
-        <CardTitle className="flex items-center justify-between">
+        <CardTitle className="font-architect flex items-center justify-between">
 
           {/* Title clickable */}
 
@@ -49,7 +49,7 @@ export default function ExperimentCard({
             {aiElement.title}
           </Link>
 
-          <Badge variant="secondary" className="bg-primary">
+          <Badge variant="secondary" className="font-mono bg-primary">
             {aiElement.category}
           </Badge>
 
@@ -59,11 +59,11 @@ export default function ExperimentCard({
 
       <CardContent className="space-y-4">
 
-        <p className="text-sm text-muted-foreground">
+        <p className="font-patrick-hand text-sm text-muted-foreground">
           {aiElement.excerpt}
         </p>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="font-mono flex flex-wrap gap-2">
           {aiElement.tech.map((t) => (
             <Badge key={t} variant="outline">
               {t}
@@ -76,7 +76,7 @@ export default function ExperimentCard({
       <CardFooter className="flex gap-3">
 
         {aiElement.demo && (
-          <Button size="sm" asChild>
+          <Button size="sm" asChild className="font-mono">
             <Link
               href={aiElement.demo}
               target="_blank"
@@ -88,7 +88,7 @@ export default function ExperimentCard({
         )}
 
         {aiElement.github && (
-          <Button size="sm" variant="outline" asChild>
+          <Button size="sm" variant="outline" asChild className="font-mono">
             <Link
               href={aiElement.github}
               target="_blank"

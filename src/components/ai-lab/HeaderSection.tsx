@@ -9,18 +9,18 @@ export default function HeroAI(){
                 p-8 sm:p-12 mb-8">
             <div className="relative max-w-3xl mx-auto text-center">
                 <h1
-                    className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
+                    className="font-architect text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
                     AI LAB</h1>
                 <p
-                className="text-sm sm:text-base text-secondary-foreground">
+                className="font-handwriting text-lg text-secondary-foreground">
                      A playground where I explore AI systems , autonomous agents , and intelligent developer tools.
                 </p>
 
                 <div className="pt-5 flex justify-center gap-3 flex-wrap ">
-                    <Badge className="bg-accent text-white">AI Agents</Badge>
-                    <Badge className="bg-accent text-white">LLM Tools</Badge>
-                    <Badge className="bg-accent text-white">Experiments</Badge>
-                    <Badge className="bg-accent text-white">Research</Badge>
+                    <Badge className="font-architect bg-accent text-white">AI Agents</Badge>
+                    <Badge className="font-architect bg-accent text-white">LLM Tools</Badge>
+                    <Badge className="font-architect bg-accent text-white">Experiments</Badge>
+                    <Badge className="font-architect bg-accent text-white">Research</Badge>
                 </div>
             </div>
         </section>

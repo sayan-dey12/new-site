@@ -107,7 +107,7 @@ export default async function AILabPage() {
 
       <section id="experiments" className="space-y-10 scroll-mt-20">
 
-        <h2 className="text-3xl font-semibold text-center">
+        <h2 className="font-architect text-3xl font-semibold text-center">
           Experiments & Tools
         </h2>
 
@@ -126,7 +126,7 @@ export default async function AILabPage() {
 
       <section className="space-y-10">
 
-        <h2 className="text-3xl font-semibold text-center">
+        <h2 className="font-architect text-3xl font-semibold text-center">
           AI Agents
         </h2>
 
