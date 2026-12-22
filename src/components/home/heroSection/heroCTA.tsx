@@ -10,7 +10,7 @@ export default function HeroCTA() {
       {/* Projects */}
       <Button
         asChild
-        className="rounded-full border border-border bg-accent text-foreground hover:opacity-90"
+        className="font-architect font-semibold rounded-full border border-border bg-accent text-foreground hover:opacity-90"
       >
         <Link href="/projects">
           🚀 View Projects
@@ -20,7 +20,7 @@ export default function HeroCTA() {
       {/* Blogs */}
       <Button
         asChild
-        className="rounded-full bg-card border border-border text-card-foreground px-6 py-2.5 text-sm sm:text-base font-semibold hover:bg-accent"
+        className="font-architect font-semibold rounded-full bg-card border border-border text-card-foreground px-6 py-2.5 text-sm sm:text-base hover:bg-accent"
       >
         <Link href="/blogs">
           ✍️ Read Blogs
@@ -30,7 +30,7 @@ export default function HeroCTA() {
       {/* AI Lab - Coming Soon */}
       <Button
         asChild
-        className="rounded-full border border-border bg-accent text-foreground hover:opacity-90 transition-colors"
+        className="font-architect font-semibold rounded-full border border-border bg-accent text-foreground hover:opacity-90 transition-colors"
       >
         <Link href="/ai-lab">
           🤖 AI Lab
@@ -42,7 +42,7 @@ export default function HeroCTA() {
       <Button
         asChild
         variant="outline"
-        className="rounded-full border border-amber-300 dark:border-amber-400/60 bg-amber-200/20 dark:bg-amber-400/10 hover:bg-amber-200/40 dark:hover:bg-amber-400/20 text-amber-800 dark:text-amber-100 px-6 py-2.5 text-sm sm:text-base font-semibold"
+        className="font-architect font-semibold rounded-full border border-amber-300 dark:border-amber-400/60 bg-amber-200/20 dark:bg-amber-400/10 hover:bg-amber-200/40 dark:hover:bg-amber-400/20 text-amber-800 dark:text-amber-100 px-6 py-2.5 text-sm sm:text-base"
 
       >
         <Link href="/connect">
