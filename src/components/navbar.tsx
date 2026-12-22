@@ -23,6 +23,7 @@ export default function Navbar() {
             text-foreground
             hover:text-accent
             transition-colors
+            font-architect
           "
         >
           Sayan Dey
