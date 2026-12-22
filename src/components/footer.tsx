@@ -54,13 +54,13 @@ export default function Footer(){
 
                     {/* bottom navigation */}
                     <div className="flex justify-center gap-8 text-sm">
-                        <Link href="/about" className="hover:text-accent transition-colors">About</Link>
-                        <Link href="/blogs" className="hover:text-accent transition-colors">Blogs</Link>
-                        <Link href="/contact" className="hover:text-accent transition-colors">Contact</Link>
+                        <Link href="/about" className="hover:text-accent transition-colors font-architect">About</Link>
+                        <Link href="/blogs" className="hover:text-accent transition-colors font-architect">Blogs</Link>
+                        <Link href="/contact" className="hover:text-accent transition-colors font-architect">Contact</Link>
                     </div>
 
                     {/* copyright */}
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-muted-foreground font-architect">
                         © {new Date().getFullYear()}  Sayan Dey . All rights reserved.
                     </p>
 
