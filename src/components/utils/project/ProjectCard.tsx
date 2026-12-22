@@ -61,11 +61,11 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="flex gap-2 flex-wrap mb-2">
 
-          <Badge variant="secondary">
+          <Badge variant="secondary" className="font-mono">
             {project.category}
           </Badge>
 
-          <Badge variant="outline">
+          <Badge variant="outline" className="font-mono">
             {project.status}
           </Badge>
 
@@ -74,12 +74,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         {/* Title clickable */}
 
         <Link href={`/project/${project.slug}`}>
-          <CardTitle className="text-lg hover:underline">
+          <CardTitle className="text-lg hover:underline font-architect">
             {project.title}
           </CardTitle>
         </Link>
 
-        <CardDescription className="text-sm">
+        <CardDescription className="text-md font-patrick-hand">
           {project.excerpt}
         </CardDescription>
 
@@ -90,7 +90,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <CardContent className="flex flex-wrap gap-2">
 
         {project.tags.map((tag) => (
-          <Badge key={tag} variant="secondary">
+          <Badge key={tag} variant="secondary" className="font-mono">
             {tag}
           </Badge>
         ))}
@@ -102,7 +102,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <CardFooter className="flex gap-3">
 
         {project.github && (
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline" size="sm" className="font-mono">
             <Link
               href={project.github}
               target="_blank"
@@ -115,7 +115,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         )}
 
         {project.demo && (
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="font-mono">
             <Link
               href={project.demo}
               target="_blank"

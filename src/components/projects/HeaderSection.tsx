@@ -9,10 +9,10 @@ export default function HeroProjects(){
                 p-8 sm:p-12 mb-8">
             <div className="relative max-w-3xl mx-auto text-center">
                 <h1
-                    className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
+                    className="font-architect text-2xl sm:text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
                     Projects</h1>
                 <p
-                className="text-sm sm:text-base text-secondary-foreground">
+                className="font-handwriting text-lg text-secondary-foreground">
                     A collection of projects where I explore scalable backend systems , real-time applications , AI tools , and modern full-stack development.
                 </p>
             </div>

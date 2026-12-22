@@ -76,7 +76,7 @@ export default function FeaturedProjectCard({
               {/* Title clickable */}
 
               <Link href={`/project/${project.slug}`}>
-                <CardTitle className="text-2xl font-kalam-hand hover:underline">
+                <CardTitle className="text-2xl font-architect hover:underline">
                   {project.title}
                 </CardTitle>
               </Link>
