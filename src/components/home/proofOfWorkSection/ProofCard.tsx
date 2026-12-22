@@ -19,12 +19,12 @@ export default function ProofCard({ title, description, icon: Icon }: ProofCardP
       </div>
 
       {/* Title */}
-      <h3 className="font-semibold text-lg">
+      <h3 className="font-bold font-kalam-hand text-lg">
         {title}
       </h3>
 
       {/* Description */}
-      <p className="text-muted-foreground mt-2 text-sm">
+      <p className="text-muted-foreground font-patrick-hand mt-2 text-md">
         {description}
       </p>
 
