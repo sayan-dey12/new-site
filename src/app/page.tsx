@@ -65,6 +65,7 @@ export const metadata: Metadata = {
   },
 }
 
+export const revalidate = 300;
 
 export default function Home() {
   return (
@@ -121,7 +122,7 @@ export default function Home() {
             "LLM Applications",
             "DevOps",
           ],
-        }),
+        }).replace(/</g, "\\u003c"),
       }}
     />
     </>

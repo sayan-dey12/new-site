@@ -16,7 +16,7 @@ import type {
 const PAGE_SIZE = 3;
 
 const AI_CARD_FIELDS =
-  "_id title slug excerpt category status tech coverImage tags github demo blog featured createdAt";
+  "_id title slug excerpt catagory status tech coverImage tags github demo blog featured createdAt";
 
 const AI_IDEA_FIELDS =
   "_id title slug excerpt";

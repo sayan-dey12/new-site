@@ -24,8 +24,8 @@ export type Project = {
 
   highlight?: string
 
-  createdAt: Date
-  updatedAt?: Date
+  createdAt: Date | string
+  updatedAt?: Date | string
   published: boolean
 } 
 

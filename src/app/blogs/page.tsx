@@ -70,6 +70,8 @@ export const metadata: Metadata = {
   },
 }
 
+export const revalidate = 300;
+
 export default async function BlogsPage() {
 
   const [blogs, featuredBlog, totalBlogs] = await Promise.all([
@@ -163,7 +165,7 @@ export default async function BlogsPage() {
               "@type": "Organization",
               name: "Sayan Builds",
             },
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

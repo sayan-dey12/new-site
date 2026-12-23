@@ -1,15 +1,12 @@
-import BlogTable from "@/components/admin/blogs/BlogTable"
-import BlogHeader from "@/components/admin/blogs/BlogHeader"
-import { BlogType } from "@/types/blog";
+import BlogTable from "@/components/admin/blogs/BlogTable";
+import BlogHeader from "@/components/admin/blogs/BlogHeader";
+
+import { getAdminBlogs } from "@/lib/blog";
 
 export default async function BlogsPage() {
 
-   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/blog?all=true`, {
-      cache: "no-store"
-    });
-  
-    const result = await res.json();
-    const blogs: BlogType[] = result.data || [];
+  const blogs = await getAdminBlogs();
+
   return (
     <div className="space-y-8">
 
@@ -18,5 +15,5 @@ export default async function BlogsPage() {
       <BlogTable blogs={blogs} />
 
     </div>
-  )
+  );
 }

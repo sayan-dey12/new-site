@@ -58,4 +58,17 @@ const BlogSchema = new mongoose.Schema<BlogType>({
     }
 )
 
+BlogSchema.index({
+  published: 1,
+  createdAt: -1,
+  _id: -1,
+});
+
+BlogSchema.index({
+  published: 1,
+  featured: 1,
+  createdAt: -1,
+  _id: -1,
+});
+
 export const BlogModel = mongoose.models.Blog  || mongoose.model("Blog" , BlogSchema) ; 

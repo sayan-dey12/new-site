@@ -1,31 +1,52 @@
-import { Project } from "@/types/project"
+import "server-only";
 
-export async function getProject(slug: string): Promise<Project | null> {
-  try {
+import { connectDB } from "@/dbConfig/dbConfig";
+import { ProjectModel } from "@/models/Project";
 
-    const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
+import type { Project } from "@/types/project";
 
-    const res = await fetch(`${baseUrl}/api/project/${slug}`, {
-      cache: "no-store"
+import {
+  createDetailAccess,
+  serializeRecord,
+  type DatabaseRecord,
+} from "@/lib/detailAccess";
+
+const access = createDetailAccess<Project>({
+  kind: "project",
+
+  async findOne(slug, publishedOnly) {
+    await connectDB();
+
+    const project = await ProjectModel.findOne({
+      slug,
+      ...(publishedOnly
+        ? { published: true }
+        : {}),
     })
+      .select("-__v")
+      .lean<DatabaseRecord<Project>>();
 
-    if (!res.ok) {
-      console.error("Failed to fetch blog:", res.status)
-      return null
-    }
+    return project
+      ? serializeRecord<Project>(project)
+      : null;
+  },
 
-    const data = await res.json()
+  async findAll() {
+    await connectDB();
 
-    if (!data.success) {
-      console.error("API returned failure")
-      return null
-    }
+    const projects = await ProjectModel.find({})
+      .select("-__v")
+      .sort({ createdAt: -1, _id: -1 })
+      .lean<DatabaseRecord<Project>[]>();
 
-    return data.data as Project
+    return projects.map((project) =>
+      serializeRecord<Project>(project)
+    );
+  },
+});
 
-  } catch (error) {
-    console.error("getProject error:", error)
-    return null
-  }
-}
+export const getProject = access.getPublished;
+
+export const getAdminProject = access.getAdmin;
+
+export const getAdminProjects = access.getAdminList;

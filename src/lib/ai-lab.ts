@@ -1,30 +1,53 @@
-import { AIElement } from "@/types/ai-lab"
+import "server-only";
 
-export async function getAI(slug: string): Promise<AIElement | null> {
-  try {
+import { connectDB } from "@/dbConfig/dbConfig";
+import { AIElementModel } from "@/models/AiLab";
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
+import type { AIElement } from "@/types/ai-lab";
 
-    const res = await fetch(`${baseUrl}/api/ai-lab/${slug}`, {
-      cache: "no-store"
+import {
+  createDetailAccess,
+  serializeRecord,
+  type DatabaseRecord,
+} from "@/lib/detailAccess";
+
+const access = createDetailAccess<AIElement>({
+  kind: "ai-lab",
+
+  async findOne(slug, publishedOnly) {
+    await connectDB();
+
+    const element = await AIElementModel.findOne({
+      slug,
+      ...(publishedOnly
+        ? { published: true }
+        : {}),
     })
+      .select("-__v")
+      .lean<DatabaseRecord<AIElement>>();
 
-    if (!res.ok) {
-      console.error("Failed to fetch blog:", res.status)
-      return null
-    }
+    return element
+      ? serializeRecord<AIElement>(element)
+      : null;
+  },
 
-    const data = await res.json()
+  async findAll() {
+    await connectDB();
 
-    if (!data.success) {
-      console.error("API returned failure")
-      return null
-    }
+    const elements = await AIElementModel.find({})
+      .select("-__v")
+      .sort({ createdAt: -1, _id: -1 })
+      .lean<DatabaseRecord<AIElement>[]>();
 
-    return data.data as AIElement
+    return elements.map((element) =>
+      serializeRecord<AIElement>(element)
+    );
+  },
+});
 
-  } catch (error) {
-    console.error("getAI error:", error)
-    return null
-  }
-}
+export const getAI = access.getPublished;
+
+export const getAdminAI = access.getAdmin;
+
+export const getAdminAIElements =
+  access.getAdminList;

@@ -1,6 +1,9 @@
 import { isAdmin } from "@/lib/auth"
 import { notFound } from "next/navigation"
-import { getProject } from "@/lib/project"
+import {
+  getProject,
+  getAdminProject,
+} from "@/lib/project";
 import AuthorSidebar from "@/components/blog/AuthorSidebar"
 import ProjectMeta from "@/components/projects/ProjectMeta"
 import ProjectAdminSection from "@/components/projects/ProjectAdminSection"
@@ -22,13 +25,17 @@ export async function generateMetadata({
   if (!project) {
     return {
       title: "Project Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     }
   }
 
   const baseUrl =
     process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
 
-  const url = `${baseUrl}/projects/${project.slug}`
+  const url = `${baseUrl}/project/${project.slug}`
 
   return {
     metadataBase: new URL(baseUrl),
@@ -76,13 +83,21 @@ export async function generateMetadata({
 }
 
 export default async function ProjectPage({params}:{params:Promise<{slug:string}>}) {
-    const { slug } = await params
-    const project = await getProject(slug)
-    if (!project) return notFound()
-    const admin = await isAdmin()
+  
+  const { slug } = await params;
+
+  const admin = await isAdmin();
+
+  const project = admin
+    ? await getAdminProject(slug)
+    : await getProject(slug);
+
+  if (!project) {
+    return notFound();
+  }
   const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
-  const url = `${baseUrl}/projects/${project.slug}`
+  const url = `${baseUrl}/project/${project.slug}`
 
     return(
         <div className="max-w-7xl mx-auto px-2 py-10 grid grid-cols-1 lg:grid-cols-5 gap-5">
@@ -166,7 +181,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
                         "@type": "InteractionCounter",
                         interactionType: "https://schema.org/WatchAction",
                       },
-                    }),
+                    }).replace(/</g, "\\u003c"),
                   }}
                 />
                 
