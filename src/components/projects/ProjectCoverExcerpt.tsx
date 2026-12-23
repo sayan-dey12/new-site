@@ -11,6 +11,7 @@ export default function ProjectCoverExpert({ project }: { project: Project }){
                   src={project.coverImage}
                   alt={project.title || "Project cover"}
                   fill
+                  sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 60vw, 760px"
                   className="object-contain md:object-cover"
                   priority
                 />

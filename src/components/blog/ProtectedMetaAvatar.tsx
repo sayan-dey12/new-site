@@ -13,7 +13,6 @@ export default function ProtectedMetaAvatar( {name}: ProtectedMetaAvatarProps ){
             alt={name}
             width={32}
             height={32}
-            priority
             draggable={false}
             onDragStart={(e) => e.preventDefault()}
             onContextMenu={(e) => e.preventDefault()}

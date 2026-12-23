@@ -11,6 +11,7 @@ export default function AIProjectCoverExpert({ aiElement }: { aiElement: AIEleme
                   src={aiElement.coverImage}
                   alt={aiElement.title || "AI Project cover"}
                   fill
+                  sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 60vw, 760px"
                   className="rounded-xl object-cover"
                   priority
                 />
