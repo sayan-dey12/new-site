@@ -3,18 +3,23 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ArrowUpRight, LoaderCircle } from "lucide-react";
 import toast from "react-hot-toast";
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
 
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    const email = String(formData.get("email") ?? "").trim();
+    const email = String(
+      formData.get("email") ?? ""
+    ).trim();
 
     if (!email) {
       toast.error("Please enter your email");
@@ -45,18 +50,23 @@ export default function ContactForm() {
       const data = await res.json();
 
       if (res.status === 429) {
-        toast.error("Too many requests. Please try again later.");
+        toast.error(
+          "Too many requests. Please try again later."
+        );
         return;
       }
 
       if (!res.ok) {
-        toast.error(data.message || "Something went wrong");
+        toast.error(
+          data.message || "Something went wrong"
+        );
         return;
       }
 
-      toast.success("You're in! 🚀 I’ll reach out soon.");
+      toast.success("Thanks! I’ll reach out soon.");
 
       form.reset();
+
     } catch {
       toast.error("Network error. Try again.");
     } finally {
@@ -67,24 +77,51 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex gap-3 flex-col sm:flex-row"
+      aria-busy={loading}
+      className="flex flex-col sm:flex-row gap-3"
     >
+
       <Input
         name="email"
         type="email"
-        placeholder="Enter your email"
+        aria-label="Your email address"
+        placeholder="Your email address..."
         autoComplete="email"
         required
         disabled={loading}
+        className="notebook-input flex-1 min-w-0"
       />
 
       <Button
         type="submit"
         disabled={loading}
-        className="font-architect bg-purple-600 text-white hover:bg-purple-700 hover:text-white focus-visible:ring-purple-500"
+        className="
+          notebook-button
+          min-h-11
+          bg-primary
+          text-primary-foreground
+          hover:bg-primary/90
+          px-6
+        "
       >
-        {loading ? "Sending..." : "Connect"}
+
+        {loading ? (
+          <>
+            <LoaderCircle
+              size={18}
+              className="animate-spin motion-reduce:animate-none"
+            />
+            Sending...
+          </>
+        ) : (
+          <>
+            Connect
+            <ArrowUpRight size={18} />
+          </>
+        )}
+
       </Button>
+
     </form>
   );
 }

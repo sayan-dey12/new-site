@@ -583,3 +583,72 @@ html {
     height: 24px;
   }
 }
+
+/* ================= CONTACT LETTER ================= */
+
+.contact-letter {
+  position: relative;
+  padding: 2.5rem 2rem;
+}
+
+/* Postage stamp */
+
+.letter-stamp {
+  position: absolute;
+
+  top: 16px;
+  right: 16px;
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--accent);
+  color: var(--ink);
+
+  border: 2px dashed var(--ink);
+
+  transform: rotate(8deg);
+  opacity: 0.8;
+
+  pointer-events: none;
+}
+
+/* Handwritten input */
+
+.notebook-input {
+  font-family: var(--font-patrick), cursive;
+  font-size: 1.125rem;
+
+  min-height: 44px;
+
+  background-color: var(--background);
+  color: var(--foreground);
+
+  border: 1px solid var(--pencil);
+  border-radius: 4px 7px 5px 6px;
+}
+
+.notebook-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.notebook-input:focus-visible {
+  border-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .contact-letter {
+    padding: 3.5rem 1.25rem 1.5rem;
+  }
+
+  .letter-stamp {
+    width: 34px;
+    height: 34px;
+    top: 12px;
+    right: 12px;
+  }
+}
