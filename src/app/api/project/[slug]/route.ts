@@ -5,6 +5,9 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+import { revalidatePath } from "next/cache";
+import { isAdmin } from "@/lib/auth";
+
 export async function GET(req: Request , {params}:{params:Promise<{slug: string}>}){
     try {
         await connectDB();
@@ -40,14 +43,29 @@ export async function GET(req: Request , {params}:{params:Promise<{slug: string}
 
 export async function PUT(req: Request , {params}:{params:Promise<{slug: string}>}){
     try {
+        if (!(await isAdmin())) {
+            return NextResponse.json(
+                {
+                success: false,
+                error: "Unauthorized",
+                },
+                {
+                status: 401,
+                }
+            );
+        }
         await connectDB();
         const { slug } = await params;
         const body = await req.json();
-        const updatedproject = await ProjectModel.findOneAndUpdate(
-            {slug},
+        const updatedproject =
+        await ProjectModel.findOneAndUpdate(
+            { slug },
             body,
-            {new : true}
-        )
+            {
+            new: true,
+            runValidators: true,
+            }
+        );
         if(!updatedproject){
             return NextResponse.json(
                 {
@@ -57,6 +75,17 @@ export async function PUT(req: Request , {params}:{params:Promise<{slug: string}
                 { status: 404 }
             );
         }
+
+        revalidatePath("/projects");
+        revalidatePath("/");
+        revalidatePath(`/project/${slug}`);
+
+        if (updatedproject.slug !== slug) {
+        revalidatePath(
+            `/project/${updatedproject.slug}`
+        );
+        }
+
         return NextResponse.json(
             {
                 success: true,
@@ -94,6 +123,11 @@ export async function DELETE(req: Request,{ params }: { params: Promise<{ slug: 
             { status: 404 }
         )
         }
+
+        revalidatePath("/projects");
+        revalidatePath("/");
+        revalidatePath(`/project/${slug}`);
+        
         return NextResponse.json(
         {
             success: true,
