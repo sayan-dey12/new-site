@@ -55,7 +55,10 @@ export default function ExperimentCard({
             {aiElement.title}
           </Link>
 
-          <Badge variant="secondary" className="font-mono bg-primary">
+          <Badge
+            variant="secondary"
+            className="font-mono pencil-badge"
+          >
             {aiElement.category}
           </Badge>
 

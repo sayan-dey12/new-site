@@ -6,7 +6,7 @@ export default function HeroText() {
       </p>
 
       <div className="space-y-2">
-        <h1 className="font-architect text-5xl md:text-7xl leading-none">
+        <h1 className="font-architect text-5xl md:text-7xl leading-none text-foreground">
           <span className="sketch-underline">
             Sayan Dey
           </span>

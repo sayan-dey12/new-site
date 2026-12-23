@@ -14,7 +14,8 @@ export default function HeroCTA() {
 
       <Button
         asChild
-        className="notebook-button bg-primary text-primary-foreground"
+        variant="default"
+        className="notebook-button"
       >
         <Link href="/projects">
           View Projects
@@ -25,7 +26,7 @@ export default function HeroCTA() {
       <Button
         asChild
         variant="outline"
-        className="notebook-button bg-card"
+        className="notebook-button"
       >
         <Link href="/blogs">
           <BookOpen />
@@ -36,7 +37,7 @@ export default function HeroCTA() {
       <Button
         asChild
         variant="outline"
-        className="notebook-button bg-card"
+        className="notebook-button"
       >
         <Link href="/ai-lab">
           <FlaskConical />
@@ -46,8 +47,8 @@ export default function HeroCTA() {
 
       <Button
         asChild
-        variant="outline"
-        className="notebook-button bg-note text-note-foreground hover:bg-note hover:text-note-foreground"
+        variant="note"
+        className="notebook-button"
       >
         <Link href="/connect">
           <Mail />

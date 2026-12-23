@@ -34,7 +34,8 @@ export default function ShowMore({
       {children.length > initialCount && (
         <div className="flex justify-center">
           <Button
-          className="font-mono bg-card shadow-md border border-border"
+            variant="outline"
+            className="notebook-button"
             onClick={() => setExpanded(!expanded)}
           >
             {expanded ? "Show Less" : "Show More"}

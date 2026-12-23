@@ -31,6 +31,8 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-note-tape: var(--note-tape);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -100,7 +102,7 @@
   --ink: #345B8C;
   --ink-green: #426B50;
   --ink-red: #A34F3D;
-  --ink-gold: #967027;
+  --ink-gold: #795820;
 
   /* Notebook */
   --paper: #F7F3E8;
@@ -115,10 +117,11 @@
 
   /* States */
   --destructive: #A34F3D;
+  --destructive-foreground: #FFFFFF;
 
   /* Borders */
   --border: #CEC7B8;
-  --input: #A59D8E;
+  --input: #81796D;
   --ring: #345B8C;
 
   /* Sidebar */
@@ -196,7 +199,8 @@
   --note-tape: #746344;
 
   /* States */
-  --destructive: #B95745;
+  --destructive: #D1907E;
+  --destructive-foreground: #191A18;
 
   /* Borders */
   --border: #45483F;
