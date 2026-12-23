@@ -61,7 +61,7 @@ export default function ProjectRow({ project }: Props) {
       <td className="p-4">
 
         <Link
-          href={`/project/${project.slug}`}
+          href={`/admin/preview/project/${project.slug}`}
           className="flex items-center gap-4"
         >
 

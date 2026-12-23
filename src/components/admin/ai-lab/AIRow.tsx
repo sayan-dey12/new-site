@@ -60,7 +60,7 @@ export default function AIRow({ element }: Props) {
 
       {/* AI Item */}
       <td className="p-4 flex items-center gap-4">
-      <Link href={`/ai-lab/${element.slug}`} className="flex items-center gap-4">
+      <Link href={`/admin/preview/ai-lab/${element.slug}`} className="flex items-center gap-4">
         <Image
           src={element.coverImage}
           alt={element.title}

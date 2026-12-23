@@ -6,6 +6,8 @@ import { BlogModel } from "@/models/Blog";
 
 export const dynamic = "force-dynamic";
 
+import { isAdmin } from "@/lib/auth";
+
 export async function POST(
   _req: Request,
   { params }: {
@@ -13,6 +15,13 @@ export async function POST(
   }
 ) {
   try {
+
+    if (await isAdmin()) {
+      return NextResponse.json({
+        success: true,
+        tracked: false,
+      });
+    }
 
     const { slug } = await params;
 

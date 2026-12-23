@@ -30,7 +30,7 @@ export default function BlogAdminSection({ blog }: Props) {
 
       toast.success("Blog deleted")
 
-      router.push("/blogs")
+      router.push("/admin/blogs")
       router.refresh()
 
     } catch (error) {

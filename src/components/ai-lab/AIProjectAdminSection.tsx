@@ -30,7 +30,7 @@ export default function AIProjectAdminSection({ aiElement }: Props) {
 
       toast.success("AI Project deleted")
 
-      router.push("/ai-lab")
+      router.push("/admin/ai-lab")
       router.refresh()
 
     } catch (error) {

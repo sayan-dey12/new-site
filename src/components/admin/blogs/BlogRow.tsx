@@ -57,7 +57,7 @@ export default function BlogRow({ blog }: Props) {
       <td className="p-4">
 
         <Link
-          href={`/blog/${blog.slug}`}
+          href={`/admin/preview/blog/${blog.slug}`}
           className="flex items-center gap-4"
         >
 

@@ -30,7 +30,7 @@ export default function ProjectAdminSection({ project }: Props) {
 
       toast.success("Project deleted")
 
-      router.push("/projects")
+      router.push("/admin/projects")
       router.refresh()
 
     } catch (error) {
