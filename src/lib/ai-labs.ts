@@ -85,6 +85,7 @@ export async function getPublishedAIElements(
   const documents = await AIElementModel.find({
     published: true,
     category: categoryFilter,
+    status: { $ne: "idea" },
     ...cursorFilter,
   })
     .select(AI_CARD_FIELDS)

@@ -111,6 +111,7 @@
   --note: #F5E7B7;
   --note-foreground: #5A4825;
   --highlight: #ECD994;
+  --note-tape: #D8C597;
 
   /* States */
   --destructive: #A34F3D;
@@ -182,6 +183,7 @@
   --note: #403929;
   --note-foreground: #E7D6A5;
   --highlight: #4E452B;
+  --note-tape: #746344;
 
   /* States */
   --destructive: #B95745;
@@ -401,4 +403,82 @@ html {
 
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+/* ================= STICKY NOTES ================= */
+
+.sticky-note {
+  position: relative;
+  display: block;
+
+  padding: 2rem;
+  min-height: 220px;
+
+  background-color: var(--note, #F5E7B7);
+  color: var(--note-foreground, #5A4825);
+
+  border: 1px solid var(--pencil, #8E877A);
+  border-radius: 2px 4px 6px 3px;
+
+  box-shadow: 3px 5px 8px rgb(0 0 0 / 0.12);
+
+  transform: rotate(-1deg);
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Adhesive tape */
+
+.sticky-note::before {
+  content: "";
+  position: absolute;
+
+  top: -12px;
+  left: 50%;
+
+  width: 90px;
+  height: 26px;
+
+  background-color: var(--note-tape, #D8C597);
+
+  opacity: 0.85;
+
+  transform: translateX(-50%) rotate(-4deg);
+
+  pointer-events: none;
+}
+
+/* Alternate rotation */
+
+.sticky-note-alt {
+  transform: rotate(1deg);
+}
+
+/* Hover */
+
+@media (hover: hover) {
+  .sticky-note:hover {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: 4px 8px 12px rgb(0 0 0 / 0.15);
+  }
+}
+
+/* Mobile devices */
+
+@media (max-width: 640px) {
+  .sticky-note,
+  .sticky-note-alt {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-note {
+    transition: none;
+  }
+
+  .sticky-note:hover {
+    transform: none;
+  }
 }
