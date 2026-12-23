@@ -1,14 +1,19 @@
-import HeroAI from "@/components/ai-lab/HeaderSection"
-import AboutAI from "@/components/ai-lab/AboutSection"
-import BorderModern from "@/components/utils/BorderModern"
-import ButtonsAI from "@/components/ai-lab/ButtonsSection"
-import ExperimentCard from "@/components/ai-lab/ExperimentCard"
-import AgentCard from "@/components/ai-lab/AgentCard"
-import { AIElement } from "@/types/ai-lab"
-import ShowMore from "@/components/utils/ShowMore"
-import ArchitectureSection from "@/components/ai-lab/ArchitectureSection"
-import UpcomingSection from "@/components/ai-lab/UpcomingSection"
-import { Metadata } from "next"
+import type { Metadata } from "next";
+
+import HeroAI from "@/components/ai-lab/HeaderSection";
+import AboutAI from "@/components/ai-lab/AboutSection";
+import BorderModern from "@/components/utils/BorderModern";
+import ButtonsAI from "@/components/ai-lab/ButtonsSection";
+import ArchitectureSection from "@/components/ai-lab/ArchitectureSection";
+import UpcomingSection from "@/components/ai-lab/UpcomingSection";
+import ShowMoreAIElements from "@/components/ai-lab/ShowMoreAIElements";
+
+import {
+  getPublishedAIElements,
+  getUpcomingIdeas,
+} from "@/lib/ai-labs";
+
+export const revalidate = 300;
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
 
@@ -70,22 +75,12 @@ export const metadata: Metadata = {
 
 export default async function AILabPage() {
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/ai-lab`, {
-      cache: "no-store"
-    });
-  
-    const result = await res.json();
-    const aiElements : AIElement[] = result.data || [];
-
-    const experiments = aiElements.filter((el) =>
-        ["experiment", "tool" , "research"].includes(el.category)
-    )
-
-  const agents = aiElements.filter(
-    (el) => el.category === "agent"
-  )
-
-  const ideas = aiElements.filter((el)=> el.status === "idea" )
+  const [experiments, agents, ideas] =
+    await Promise.all([
+      getPublishedAIElements("experiments"),
+      getPublishedAIElements("agents"),
+      getUpcomingIdeas(),
+    ]);
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-6 space-y-4">
@@ -93,8 +88,10 @@ export default async function AILabPage() {
       {/* HERO */}
 
       <section className="text-center space-y-6">
+
         <HeroAI />
         <ButtonsAI />
+
       </section>
 
       <BorderModern />
@@ -105,20 +102,19 @@ export default async function AILabPage() {
 
       {/* EXPERIMENTS */}
 
-      <section id="experiments" className="space-y-10 scroll-mt-20">
+      <section
+        id="experiments"
+        className="space-y-10 scroll-mt-20"
+      >
 
         <h2 className="font-architect text-3xl font-semibold text-center">
           Experiments & Tools
         </h2>
 
-        <div>
-        <ShowMore initialCount={3}>
-          {experiments.map((exp) => (
-            <ExperimentCard key={exp._id} aiElement={exp} />
-          ))}
-        </ShowMore>
-
-        </div>
+        <ShowMoreAIElements
+          initialPage={experiments}
+          section="experiments"
+        />
 
       </section>
 
@@ -130,32 +126,34 @@ export default async function AILabPage() {
           AI Agents
         </h2>
 
-        <div>
+        <ShowMoreAIElements
+          initialPage={agents}
+          section="agents"
+        />
 
-          <ShowMore initialCount={3}>
-          {agents.map((agent) => (
-            <AgentCard key={agent._id} aiElement={agent} />
-          ))}
-          </ShowMore>
-
-        </div>
-   
       </section>
-      <BorderModern/>
+
+      <BorderModern />
 
       {/* ARCHITECTURE */}
 
       <section className="space-y-8 text-center">
-        <ArchitectureSection/>
+
+        <ArchitectureSection />
+
       </section>
 
-      <BorderModern/>
+      <BorderModern />
 
       {/* FUTURE */}
 
       <section className="space-y-6 text-center">
-          <UpcomingSection aiElement={ideas}/>
+
+        <UpcomingSection aiElement={ideas} />
+
       </section>
+
+      {/* STRUCTURED DATA */}
 
       <script
         type="application/ld+json"
@@ -165,12 +163,11 @@ export default async function AILabPage() {
             "@type": "CollectionPage",
 
             name: "AI Lab - Sayan Builds",
+
             description:
               "A collection of AI tools, experiments, and intelligent agents built by Sayan.",
 
-            url: `${
-              process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
-            }/ai-lab`,
+            url: `${baseUrl}/ai-lab`,
 
             inLanguage: "en",
 
@@ -188,5 +185,5 @@ export default async function AILabPage() {
       />
 
     </main>
-  )
+  );
 }
