@@ -28,3 +28,30 @@ export type Project = {
   updatedAt?: Date
   published: boolean
 } 
+
+
+export type ProjectListItem = Pick<
+  Project,
+  | "_id"
+  | "title"
+  | "slug"
+  | "excerpt"
+  | "coverImage"
+  | "category"
+  | "status"
+  | "tags"
+  | "github"
+  | "demo"
+  | "featured"
+  | "highlight"
+>;
+
+export type ProjectCursor = {
+  createdAt: string;
+  id: string;
+};
+
+export type ProjectListPage = {
+  projects: ProjectListItem[];
+  nextCursor: ProjectCursor | null;
+};
