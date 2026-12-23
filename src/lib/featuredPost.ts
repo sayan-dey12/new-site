@@ -1,41 +1,43 @@
 import "server-only";
 
 import { connectDB } from "@/dbConfig/dbConfig";
-import { AIElementModel } from "@/models/AiLab";
-import { ProjectModel } from "@/models/Project";
+// import { AIElementModel } from "@/models/AiLab";
+// import { ProjectModel } from "@/models/Project";
 import { BlogModel } from "@/models/Blog";
 
-export async function getFeaturedAIElements() {
-  await connectDB();
+// ----- moved to src/lib/projects.ts and src/lib/ai-labs.ts -------//
 
-  const aiElements = await AIElementModel.find({
-    featured: true,
-    published: true,
-  })
-    .sort({ createdAt: -1 })
-    .lean();
+// export async function getFeaturedAIElements() {
+//   await connectDB();
 
-  return aiElements.map((item) => ({
-    ...item,
-    _id: item._id.toString(),
-  }));
-}
+//   const aiElements = await AIElementModel.find({
+//     featured: true,
+//     published: true,
+//   })
+//     .sort({ createdAt: -1 })
+//     .lean();
 
-export async function getFeaturedProjects() {
-  await connectDB();
+//   return aiElements.map((item) => ({
+//     ...item,
+//     _id: item._id.toString(),
+//   }));
+// }
 
-  const projects = await ProjectModel.find({
-    featured: true,
-    published: true,
-  })
-    .sort({ createdAt: -1 })
-    .lean();
+// export async function getFeaturedProjects() {
+//   await connectDB();
 
-  return projects.map((project) => ({
-    ...project,
-    _id: project._id.toString(),
-  }));
-}
+//   const projects = await ProjectModel.find({
+//     featured: true,
+//     published: true,
+//   })
+//     .sort({ createdAt: -1 })
+//     .lean();
+
+//   return projects.map((project) => ({
+//     ...project,
+//     _id: project._id.toString(),
+//   }));
+// }
 
 export async function getLatestBlogs(limit = 3) {
   await connectDB();

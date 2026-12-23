@@ -2,6 +2,9 @@ import { AIElementModel } from "@/models/AiLab";
 import { connectDB } from "@/dbConfig/dbConfig";
 import { NextResponse } from "next/server";
 
+import { revalidatePath } from "next/cache";
+import { isAdmin } from "@/lib/auth";
+
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
@@ -40,14 +43,27 @@ export async function GET(req: Request , {params}:{params:Promise<{slug: string}
 
 export async function PUT(req: Request , {params}:{params:Promise<{slug: string}>}){
     try {
+        if (!(await isAdmin())) {
+            return NextResponse.json(
+                {
+                success: false,
+                error: "Unauthorized",
+                },
+                { status: 401 }
+            );
+        }
         await connectDB();
         const { slug } = await params;
         const body = await req.json();
-        const updatedAIElement = await AIElementModel.findOneAndUpdate(
-            {slug},
+        const updatedAIElement =
+        await AIElementModel.findOneAndUpdate(
+            { slug },
             body,
-            {new : true}
-        )
+            {
+            new: true,
+            runValidators: true,
+            }
+        );
         if(!updatedAIElement){
             return NextResponse.json(
                 {
@@ -57,6 +73,16 @@ export async function PUT(req: Request , {params}:{params:Promise<{slug: string}
                 { status: 404 }
             );
         }
+        revalidatePath("/ai-lab");
+        revalidatePath("/");
+        revalidatePath(`/ai-lab/${slug}`);
+
+        if (updatedAIElement.slug !== slug) {
+        revalidatePath(
+            `/ai-lab/${updatedAIElement.slug}`
+        );
+        }
+
         return NextResponse.json(
             {
                 success: true,
@@ -94,6 +120,9 @@ export async function DELETE(req: Request,{ params }: { params: Promise<{ slug: 
             { status: 404 }
         )
         }
+        revalidatePath("/ai-lab");
+        revalidatePath("/");
+        revalidatePath(`/ai-lab/${slug}`);
         return NextResponse.json(
         {
             success: true,
