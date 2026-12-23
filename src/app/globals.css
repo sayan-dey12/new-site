@@ -139,6 +139,16 @@
   --chart-5: #827093;
 
   --shadow-color: 55 48 35;
+
+  /* Page header sticky notes */
+
+  --note-blue: #E0E8F1;
+  --note-blue-foreground: #345B8C;
+  --note-blue-tape: #A9BCD3;
+
+  --note-green: #DFE8D9;
+  --note-green-foreground: #35563D;
+  --note-green-tape: #ADBEA5;
 }
 
 .dark {
@@ -211,6 +221,16 @@
   --chart-5: #BCADD0;
 
   --shadow-color: 0 0 0;
+
+  /* Page header sticky notes */
+
+  --note-blue: #283644;
+  --note-blue-foreground: #B6CCE7;
+  --note-blue-tape: #536D88;
+
+  --note-green: #2D3B30;
+  --note-green-foreground: #B5CFB0;
+  --note-green-tape: #536D53;
 }
 
 @layer base {
@@ -480,5 +500,86 @@ html {
 
   .sticky-note:hover {
     transform: none;
+  }
+}
+
+/* ================= PAGE HEADER NOTES ================= */
+
+.page-sticky-note {
+  --header-paper: var(--note);
+  --header-ink: var(--note-foreground);
+  --header-tape: var(--note-tape);
+
+  position: relative;
+
+  background-color: var(--header-paper);
+  color: var(--header-ink);
+
+  padding: 2.5rem 1.5rem;
+
+  border: 1px solid var(--pencil);
+
+  border-radius: 3px 6px 8px 4px;
+
+  box-shadow:
+    3px 5px 0 rgb(var(--shadow-color) / 0.10);
+
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Adhesive tape */
+
+.page-sticky-note::before {
+  content: "";
+
+  position: absolute;
+  top: -13px;
+  left: 50%;
+
+  width: 110px;
+  height: 28px;
+
+  background-color: var(--header-tape);
+
+  opacity: 0.85;
+
+  transform: translateX(-50%) rotate(-3deg);
+
+  pointer-events: none;
+}
+
+/* Blue sticky note */
+
+.page-sticky-note-blue {
+  --header-paper: var(--note-blue);
+  --header-ink: var(--note-blue-foreground);
+  --header-tape: var(--note-blue-tape);
+}
+
+/* Green sticky note */
+
+.page-sticky-note-green {
+  --header-paper: var(--note-green);
+  --header-ink: var(--note-green-foreground);
+  --header-tape: var(--note-green-tape);
+}
+
+/* Matching handwritten underline */
+
+.page-sticky-note .sketch-underline::after {
+  border-color: var(--header-ink);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+  .page-sticky-note {
+    padding: 2rem 1rem;
+  }
+
+  .page-sticky-note::before {
+    width: 80px;
+    height: 24px;
   }
 }

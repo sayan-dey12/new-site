@@ -7,11 +7,9 @@ export default function Navbar() {
       className="
         w-full
         sticky top-0 z-50
-        border-b border-border
-        bg-card/50
-        rounded-b-2xl
+        bg-paper/95
+        border-b border-pencil
         shadow-sm
-        backdrop-blur-2xl
       "
     >
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
