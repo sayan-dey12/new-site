@@ -21,7 +21,7 @@ export default function LatestPreview({
         group
         flex items-center gap-3
         justify-center
-        mt-5 px-4 py-3
+        mt-1 px-1 py-1
         text-card-foreground
       "
     >
@@ -41,7 +41,7 @@ export default function LatestPreview({
           Latest: {latest.title}
         </p>
 
-        <p className="font-handwriting text-lg text-muted-foreground">
+        <p className="font-handwriting text-md text-muted-foreground">
           Tap to read →
         </p>
 

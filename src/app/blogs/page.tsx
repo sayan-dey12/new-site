@@ -105,20 +105,18 @@ export default async function BlogsPage() {
           {/* Search */}
           <div className="mt-8">
             <input
-              type="text"
+              type="search"
+              aria-label="Search articles"
               placeholder="Search articles..."
               className="
+                notebook-input
                 w-full
                 max-w-md
                 px-4
                 py-3
-                rounded-xl
-                bg-card
-                border
-                border-border shadow-sm backdrop-blur-sm
                 outline-none
-                focus:ring-2
-                focus:ring-accent
+                focus-visible:ring-2
+                focus-visible:ring-ring
               "
             />
           </div>
