@@ -7,12 +7,12 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Bot } from "lucide-react"
-import { AIElement } from "@/types/ai-lab"
+import type { AIListItem  } from "@/types/ai-lab"
 
 export default function AgentCard({
   aiElement,
 }: {
-  aiElement: AIElement
+  aiElement: AIListItem
 }) {
   return (
     <Link href={`/ai-lab/${aiElement.slug}`} className="block">
@@ -37,7 +37,7 @@ export default function AgentCard({
             {aiElement.excerpt}
           </p>
 
-          <div className="font-mono flex flex-wrap gap-2">
+          <div className="font-flex flex-wrap gap-2">
 
             {aiElement.tech.map((t) => (
               <Badge key={t} variant="outline">
