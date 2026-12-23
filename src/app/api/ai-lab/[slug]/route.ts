@@ -1,23 +1,28 @@
-import { AIElementModel } from "@/models/AiLab";
-import { connectDB } from "@/dbConfig/dbConfig";
 import { NextResponse } from "next/server";
 
-import { revalidatePath } from "next/cache";
+import { AIElementModel } from "@/models/AiLab";
+import { connectDB } from "@/dbConfig/dbConfig";
+
 import { isAdmin } from "@/lib/auth";
+import { getAI } from "@/lib/ai-lab";
+
+import { aiUpdateSchema } from "@/lib/contentValidation";
+import { revalidateContent } from "@/lib/revalidateContent";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-import { getAI } from "@/lib/ai-lab";
+type RouteContext = {
+  params: Promise<{ slug: string }>;
+};
+
+// GET AI ELEMENT
 
 export async function GET(
   _req: Request,
-  { params }: {
-    params: Promise<{ slug: string }>
-  }
+  { params }: RouteContext
 ) {
   try {
-
     const { slug } = await params;
 
     const aiElement = await getAI(slug);
@@ -26,7 +31,7 @@ export async function GET(
       return NextResponse.json(
         {
           success: false,
-          error: "AI Element not found",
+          error: "AI element not found",
         },
         { status: 404 }
       );
@@ -38,158 +43,159 @@ export async function GET(
     });
 
   } catch (error) {
-
-    console.error(error);
+    console.error("Failed to retrieve AI element:", error);
 
     return NextResponse.json(
       {
         success: false,
-        error: "Failed to retrieve AI Element",
+        error: "Failed to retrieve AI element",
       },
       { status: 500 }
     );
   }
 }
 
-// export async function GET(req: Request , {params}:{params:Promise<{slug: string}>}){
-//     try {
-//         await connectDB();
-//         const { slug } = await params;
-//         const AIElement = await AIElementModel.findOneAndUpdate({slug} , {$inc: {views: 1}} , {new: true})
-//         if(!AIElement){
-//             return NextResponse.json({ 
-//                 success: false,
-//                 error: "AI Element not found" },
-//                 { status: 404 })
-//         }
-//         return NextResponse.json(
-//             {
-//                 success: true,
-//                 data: AIElement
-//             },
-//             {
-//                 status: 200
-//             }
-//         )
-//     } catch (error) {
-//         console.error(error)
-//         return NextResponse.json(
-//             {
-//                 success: false,
-//                 error: "Error in finding the data"
-//             },
-//             {status: 500}
-//         )
-//     }
-// }
+// UPDATE AI ELEMENT
 
-
-export async function PUT(req: Request , {params}:{params:Promise<{slug: string}>}){
-    try {
-        if (!(await isAdmin())) {
-            return NextResponse.json(
-                {
-                success: false,
-                error: "Unauthorized",
-                },
-                { status: 401 }
-            );
-        }
-        await connectDB();
-        const { slug } = await params;
-        const body = await req.json();
-        const updatedAIElement =
-        await AIElementModel.findOneAndUpdate(
-            { slug },
-            body,
-            {
-            new: true,
-            runValidators: true,
-            }
-        );
-        if(!updatedAIElement){
-            return NextResponse.json(
-                {
-                    success: false,
-                    error: "AI Element not found"
-                },
-                { status: 404 }
-            );
-        }
-        revalidatePath("/ai-lab");
-        revalidatePath("/");
-        revalidatePath(`/ai-lab/${slug}`);
-
-        if (updatedAIElement.slug !== slug) {
-        revalidatePath(
-            `/ai-lab/${updatedAIElement.slug}`
-        );
-        }
-
-        return NextResponse.json(
-            {
-                success: true,
-                data: updatedAIElement
-            },
-            { status: 200 }
-        );
-    } catch (error) {
-        console.error(error)
-        return NextResponse.json(
-            {
-                success: false,
-                error: "Failed to update AI Element"
-            },
-            { status: 500 }
-        );
-        
+export async function PUT(
+  req: Request,
+  { params }: RouteContext
+) {
+  try {
+    if (!(await isAdmin())) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Unauthorized",
+        },
+        { status: 401 }
+      );
     }
+
+    const { slug } = await params;
+
+    const body = await req.json().catch(() => null);
+
+    const parsed = aiUpdateSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Invalid AI element data",
+          details: parsed.error.issues,
+        },
+        { status: 400 }
+      );
+    }
+
+    if (Object.keys(parsed.data).length === 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "No update fields provided",
+        },
+        { status: 400 }
+      );
+    }
+
+    await connectDB();
+
+    const updatedAIElement =
+      await AIElementModel.findOneAndUpdate(
+        { slug },
+        { $set: parsed.data },
+        {
+          new: true,
+          runValidators: true,
+        }
+      );
+
+    if (!updatedAIElement) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "AI element not found",
+        },
+        { status: 404 }
+      );
+    }
+
+    revalidateContent("ai-lab", [
+      slug,
+      updatedAIElement.slug,
+    ]);
+
+    return NextResponse.json({
+      success: true,
+      data: updatedAIElement,
+    });
+
+  } catch (error) {
+    console.error("Failed to update AI element:", error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Failed to update AI element",
+      },
+      { status: 500 }
+    );
+  }
 }
 
+// DELETE AI ELEMENT
 
-export async function DELETE(req: Request,{ params }: { params: Promise<{ slug: string }> }) {
-  
-    try {
-        if (!(await isAdmin())) {
-            return NextResponse.json(
-                {
-                success: false,
-                error: "Unauthorized",
-                },
-                { status: 401 }
-            );
-        }
-        await connectDB()
-
-        const { slug } = await params;
-        const deletedAIElement = await AIElementModel.findOneAndDelete({slug: slug});
-        if (!deletedAIElement) {
-        return NextResponse.json(
-            {
-            success: false,
-            error: "AI Element not found",
-            },
-            { status: 404 }
-        )
-        }
-        revalidatePath("/ai-lab");
-        revalidatePath("/");
-        revalidatePath(`/ai-lab/${slug}`);
-        return NextResponse.json(
+export async function DELETE(
+  _req: Request,
+  { params }: RouteContext
+) {
+  try {
+    if (!(await isAdmin())) {
+      return NextResponse.json(
         {
-            success: true,
-            message: "AI Element deleted successfully",
+          success: false,
+          error: "Unauthorized",
         },
-        { status: 200 }
-        )
-  } catch (error) {
-        console.error(error)
-        return NextResponse.json(
-        {
-            success: false,
-            error: "Failed to delete AI Element",
-        },
-        { status: 500 }
-        )
+        { status: 401 }
+      );
     }
+
+    const { slug } = await params;
+
+    await connectDB();
+
+    const deletedAIElement =
+      await AIElementModel.findOneAndDelete({
+        slug,
+      });
+
+    if (!deletedAIElement) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "AI element not found",
+        },
+        { status: 404 }
+      );
+    }
+
+    revalidateContent("ai-lab", [slug]);
+
+    return NextResponse.json({
+      success: true,
+      message: "AI element deleted successfully",
+    });
+
+  } catch (error) {
+    console.error("Failed to delete AI element:", error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Failed to delete AI element",
+      },
+      { status: 500 }
+    );
+  }
 }
