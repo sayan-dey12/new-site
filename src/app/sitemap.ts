@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { getSitemapData } from "@/lib/sitemapData";
 
 export const runtime = "nodejs";
-//export const revalidate = 3600;
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+// export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl =
@@ -54,12 +54,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
   } catch (error) {
     console.error("Sitemap generation failed:", error);
-
-    return [
-      {
-        url: baseUrl,
-        priority: 1,
-      },
-    ];
+    throw error;
+    // return [
+    //   {
+    //     url: baseUrl,
+    //     priority: 1,
+    //   },
+    // ];
   }
 }

@@ -28,22 +28,18 @@ export function revalidateContent(
   kind: ContentKind,
   slugs: string[] = []
 ) {
-
   const paths = contentPaths[kind];
-
-  // Expire persistent detail data.
 
   revalidateTag(
     `published-detail:${kind}`,
     { expire: 0 }
   );
 
-  // Revalidate listing and homepage.
-
   revalidatePath(paths.listing);
+
   revalidatePath("/");
 
-  // Revalidate affected individual URLs.
+  revalidatePath("/sitemap.xml");
 
   for (const slug of new Set(slugs)) {
     revalidatePath(
