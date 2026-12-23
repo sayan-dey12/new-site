@@ -3,6 +3,8 @@ import Link from "next/link"
 
 import type { ProjectListItem } from "@/types/project";
 
+import NotebookStatus from "@/components/utils/NotebookStatus";
+
 import {
   Card,
   CardHeader,
@@ -57,15 +59,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       <CardHeader>
 
-        <div className="flex gap-2 flex-wrap mb-2">
+        <div className="flex items-center flex-wrap gap-3">
 
           <Badge variant="secondary" className="font-mono">
             {project.category}
           </Badge>
 
-          <Badge variant="outline" className="font-mono">
-            {project.status}
-          </Badge>
+          <NotebookStatus status={project.status} />
 
         </div>
 

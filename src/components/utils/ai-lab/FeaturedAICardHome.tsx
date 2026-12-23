@@ -17,6 +17,8 @@ import { Button } from "@/components/ui/button"
 
 import { Github, ExternalLink } from "lucide-react"
 
+import NotebookStatus from "@/components/utils/NotebookStatus";
+
 type FeaturedProjectCardProps = {
   aiElement: AIListItem
 }
@@ -57,13 +59,15 @@ export default function FeaturedAIProjectCard({
 
               <div className="flex gap-2 mb-3 flex-wrap">
 
-                <Badge variant="secondary" className="font-sans">
-                  {aiElement.category}
-                </Badge>
+                <div className="flex items-center flex-wrap gap-3">
 
-                <Badge variant="outline" className="font-sans">
-                  {aiElement.status}
-                </Badge>
+                  <Badge variant="secondary" className="font-mono">
+                    {aiElement.category}
+                  </Badge>
+
+                  <NotebookStatus status={aiElement.status} />
+
+                </div>
 
               </div>
 
