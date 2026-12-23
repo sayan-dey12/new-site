@@ -83,7 +83,26 @@ const AIElementSchema = new mongoose.Schema<AIElement>(
   }
 )
 
-AIElementSchema.index({ slug: 1 })
+AIElementSchema.index({
+  published: 1,
+  category: 1,
+  createdAt: -1,
+  _id: -1,
+});
+
+AIElementSchema.index({
+  published: 1,
+  status: 1,
+  createdAt: -1,
+  _id: -1,
+});
+
+AIElementSchema.index({
+  published: 1,
+  featured: 1,
+  createdAt: -1,
+  _id: -1,
+});
 
 export const AIElementModel =
   mongoose.models.AIElement ||

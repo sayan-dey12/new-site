@@ -29,3 +29,39 @@ export type AIElement = {
   createdAt: Date
   updatedAt: Date
 }
+
+export type AIListItem = Pick<
+  AIElement,
+  | "_id"
+  | "title"
+  | "slug"
+  | "excerpt"
+  | "category"
+  | "status"
+  | "tech"
+  | "coverImage"
+  | "tags"
+  | "github"
+  | "demo"
+  | "blog"
+  | "featured"
+>;
+
+export type AIIdeaItem = Pick<
+  AIElement,
+  "_id" | "title" | "slug" | "excerpt"
+>;
+
+export type AIListSection =
+  | "experiments"
+  | "agents";
+
+export type AIListCursor = {
+  createdAt: string;
+  id: string;
+};
+
+export type AIListPage = {
+  elements: AIListItem[];
+  nextCursor: AIListCursor | null;
+};

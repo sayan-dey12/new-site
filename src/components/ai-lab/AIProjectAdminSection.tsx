@@ -20,7 +20,7 @@ export default function AIProjectAdminSection({ aiElement }: Props) {
     try {
       setLoading(true)
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/ai-lab/${aiElement.slug}`, {
+      const res = await fetch(`/api/ai-lab/${aiElement.slug}`, {
         method: "DELETE"
       })
 
@@ -45,7 +45,7 @@ export default function AIProjectAdminSection({ aiElement }: Props) {
     try {
       setLoading(true)
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/ai-lab/${aiElement.slug}`, {
+      const res = await fetch(`/api/ai-lab/${aiElement.slug}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"
@@ -77,7 +77,7 @@ export default function AIProjectAdminSection({ aiElement }: Props) {
     try {
       setLoading(true)
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/ai-lab/${aiElement.slug}`, {
+      const res = await fetch(`/api/ai-lab/${aiElement.slug}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"

@@ -1,13 +1,13 @@
 import { Badge } from "@/components/ui/badge"
 import { Lightbulb } from "lucide-react"
-import { AIElement } from "@/types/ai-lab"
+import type { AIIdeaItem } from "@/types/ai-lab"
 import Link from "next/link"
 
 
 export default function UpcomingSection({
   aiElement,
 }: {
-  aiElement: AIElement[]
+  aiElement: AIIdeaItem[]
 }) {
 
 

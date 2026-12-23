@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import { AIElement } from "@/types/ai-lab"
+import type { AIListItem } from "@/types/ai-lab"
 
 import {
   Card,
@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button"
 import { Github, ExternalLink } from "lucide-react"
 
 type FeaturedProjectCardProps = {
-  aiElement: AIElement
+  aiElement: AIListItem
 }
 
 export default function FeaturedAIProjectCard({
@@ -47,6 +47,7 @@ export default function FeaturedAIProjectCard({
             src={aiElement.coverImage || "/fallback.png"}
             alt={aiElement.title}
             fill
+            sizes="(max-width: 767px) 100vw, (max-width: 1151px) 50vw, 560px"
             className="object-cover rounded-2xl"
           />
         </Link>

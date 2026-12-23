@@ -12,12 +12,12 @@ import {
 } from "@/components/ui/card"
 
 import { Github, ExternalLink } from "lucide-react"
-import { AIElement } from "@/types/ai-lab"
+import type { AIListItem } from "@/types/ai-lab"
 
 export default function ExperimentCard({
   aiElement,
 }: {
-  aiElement: AIElement
+  aiElement: AIListItem
 }) {
   return (
     <Card className="group bg-card border border-border shadow-sm backdrop-blur-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
@@ -32,6 +32,12 @@ export default function ExperimentCard({
           src={aiElement.coverImage || "/images/fallback.png"}
           alt={aiElement.title}
           fill
+          sizes="
+            (max-width: 639px) 100vw,
+            (max-width: 1023px) 50vw,
+            (max-width: 1151px) 33vw,
+            360px
+          "
           className="object-cover rounded-2xl px-1 transition-transform duration-300 group-hover:scale-105"
         />
       </Link>

@@ -36,7 +36,7 @@ export default function AIRow({ element }: Props) {
 
     try {
 
-      const res = await fetch(`/api/project/${element.slug}`, {
+      const res = await fetch(`/api/ai-lab/${element.slug}`, {
         method: "DELETE"
       })
 
