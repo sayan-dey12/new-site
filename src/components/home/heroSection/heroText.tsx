@@ -1,13 +1,15 @@
 export default function HeroText() {
   return (
     <div className="space-y-6">
-      <p className="font-architect text-accent text-md">
+      <p className="font-architect text-ink text-lg">
         Full-Stack Developer • AI & Systems
       </p>
 
       <div className="space-y-2">
-        <h1 className="font-architect text-5xl md:text-7xl font-bold leading-none">
-          Sayan Dey
+        <h1 className="font-architect text-5xl md:text-7xl leading-none">
+          <span className="sketch-underline">
+            Sayan Dey
+          </span>
         </h1>
 
         <p className="font-architect text-3xl md:text-5xl font-normal leading-tight text-muted-foreground">
