@@ -6,8 +6,11 @@ import { useState } from "react"
 import { toast } from "react-hot-toast"
 
 type Props = {
-  project: Project
-}
+  project: Pick<
+    Project,
+    "slug" | "featured" | "published"
+  >;
+};
 
 export default function ProjectAdminSection({ project }: Props) {
 

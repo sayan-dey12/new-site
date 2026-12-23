@@ -40,7 +40,13 @@ export default function AIArticle({
         <AIProjectMeta AIElement={aiElement} />
 
         {admin && (
-          <AIProjectAdminSection aiElement={aiElement} />
+          <AIProjectAdminSection
+            aiElement={{
+              slug: aiElement.slug,
+              featured: aiElement.featured,
+              published: aiElement.published,
+            }}
+          />
         )}
 
         <AIProjectCoverExpert aiElement={aiElement} />

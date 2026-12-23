@@ -37,7 +37,13 @@ export default function BlogArticle({
         <BlogMeta blog={blog} />
 
         {admin && (
-          <BlogAdminSection blog={blog} />
+          <BlogAdminSection
+            blog={{
+              slug: blog.slug,
+              featured: blog.featured,
+              published: blog.published,
+            }}
+          />
         )}
 
         <BlogContent blog={blog} />

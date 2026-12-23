@@ -40,7 +40,13 @@ export default function ProjectArticle({
         <ProjectMeta project={project} />
 
         {admin && (
-          <ProjectAdminSection project={project} />
+          <ProjectAdminSection
+            project={{
+              slug: project.slug,
+              featured: project.featured,
+              published: project.published,
+            }}
+          />
         )}
 
         <ProjectCoverExpert project={project} />

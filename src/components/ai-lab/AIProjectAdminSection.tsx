@@ -6,8 +6,11 @@ import { useState } from "react"
 import { toast } from "react-hot-toast"
 
 type Props = {
-  aiElement: AIElement
-}
+  aiElement: Pick<
+    AIElement,
+    "slug" | "featured" | "published"
+  >;
+};
 
 export default function AIProjectAdminSection({ aiElement }: Props) {
 
