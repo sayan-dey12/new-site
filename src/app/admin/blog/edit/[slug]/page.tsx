@@ -1,4 +1,4 @@
-import { getBlog } from "@/lib/blog"
+import { getAdminBlog } from "@/lib/blog"
 import BlogEditor from "@/components/blog/BlogEditor"
 import { notFound } from "next/navigation"
 
@@ -10,7 +10,7 @@ export default async function EditBlogPage({
 
   const { slug } = await params
 
-  const blog = await getBlog(slug)
+  const blog = await getAdminBlog(slug)
 
   if (!blog) return notFound()
 

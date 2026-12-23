@@ -1,4 +1,4 @@
-import { getProject } from "@/lib/project"
+import { getAdminProject } from "@/lib/project"
 import { notFound } from "next/navigation"
 import { ProjectEditor } from "@/components/projects/ProjectEditor"
 
@@ -10,7 +10,7 @@ export default async function EditBlogPage({
 
   const { slug } = await params
 
-  const project = await getProject(slug)
+  const project = await getAdminProject(slug)
 
   if (!project) return notFound()
 

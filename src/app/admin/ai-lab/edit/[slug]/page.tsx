@@ -1,6 +1,6 @@
 import AiLabEditor from "@/components/ai-lab/AiLabEditor"
 import { notFound } from "next/navigation"
-import { getAI } from "@/lib/ai-lab"
+import { getAdminAI } from "@/lib/ai-lab"
 
 export default async function EditBlogPage({
   params,
@@ -10,7 +10,7 @@ export default async function EditBlogPage({
 
   const { slug } = await params
 
-  const aiElement = await getAI(slug)
+  const aiElement = await getAdminAI(slug)
 
   if (!aiElement) return notFound()
 
