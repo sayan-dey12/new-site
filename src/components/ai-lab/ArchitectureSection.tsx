@@ -37,11 +37,11 @@ export default function ArchitectureSection() {
     <section className="space-y-12">
 
       <div className="text-center space-y-3">
-        <h2 className="text-3xl font-semibold">
+        <h2 className="font-architect text-3xl font-semibold">
           AI System Architecture
         </h2>
 
-        <p className="text-muted-foreground max-w-2xl mx-auto">
+        <p className="font-handwriting text-xl text-muted-foreground max-w-2xl mx-auto">
           Most AI experiments in this lab follow a layered architecture
           combining interfaces, backend orchestration, AI models,
           and scalable infrastructure.
@@ -63,16 +63,16 @@ export default function ArchitectureSection() {
                   <Icon size={20} />
                 </div>
 
-                <h3 className="font-semibold text-lg">
+                <h3 className="font-architect font-semibold text-lg">
                   {layer.title}
                 </h3>
               </div>
 
-              <p className="text-sm text-muted-foreground">
+              <p className="font-patrick-hand text-md text-muted-foreground">
                 {layer.description}
               </p>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="font-mono flex flex-wrap gap-2">
                 {layer.tech.map((tech) => (
                   <Badge key={tech} variant="outline">
                     {tech}

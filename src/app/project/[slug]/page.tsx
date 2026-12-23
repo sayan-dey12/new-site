@@ -91,7 +91,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
         
               <article className="lg:col-span-3">
         
-                <h1 className="text-4xl font-bold mb-4 text-center">
+                <h1 className="font-architect text-4xl font-bold mb-4 text-center">
                   {project.title}
                 </h1>
         

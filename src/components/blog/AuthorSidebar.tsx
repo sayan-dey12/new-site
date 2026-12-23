@@ -18,7 +18,7 @@ export default function AuthorSidebar() {
       <ProtectedImage/>
 
       {/* Bio */}
-      <p className="text-sm text-muted-foreground leading-relaxed">
+      <p className="text-md text-muted-foreground font-patrick-hand leading-relaxed">
         Builder, problem solver, and someone who loves turning ideas into fast, real-world products.
         <br />
         I explore full-stack engineering , AI , systems , and everything that helps me become a better developer.

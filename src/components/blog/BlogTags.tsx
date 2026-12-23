@@ -14,7 +14,7 @@ export default function BlogTags({ blog }: { blog: BlogType }) {
         {blog.tags?.map(tag => (
           <span
             key={tag}
-            className="px-3 py-1 border border-border bg-card rounded-full text-md"
+            className="font-mono px-3 py-1 border border-border bg-card rounded-full text-md"
           >
             #{tag}
           </span>
@@ -25,7 +25,7 @@ export default function BlogTags({ blog }: { blog: BlogType }) {
       {/* VIEWS */}
 
       {blog.views !== undefined && (
-        <span className="text-sm text-muted-foreground">
+        <span className="text-sm font-mono text-muted-foreground">
           {blog.views} views
         </span>
       )}

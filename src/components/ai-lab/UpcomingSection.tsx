@@ -16,11 +16,11 @@ export default function UpcomingSection({
 
       <div className="text-center space-y-3">
 
-        <h2 className="text-3xl font-semibold">
+        <h2 className="font-architect text-3xl font-semibold">
           Upcoming Experiments
         </h2>
 
-        <p className="text-muted-foreground max-w-xl mx-auto">
+        <p className="font-handwriting text-xl text-muted-foreground max-w-xl mx-auto">
           Future explorations planned for the AI Lab. These ideas
           push the boundaries of intelligent systems and automation.
         </p>

@@ -34,8 +34,8 @@ export default function NavbarInteractive() {
             aria-current={isActive(link.href) ? "page" : undefined}
             className={
               isActive(link.href)
-                ? "text-accent font-semibold"
-                : "text-foreground"
+                ? "text-accent font-semibold font-handwriting"
+                : "text-foreground font-architect"
             }
           >
             {link.label}
@@ -98,8 +98,8 @@ export default function NavbarInteractive() {
                 onClick={() => setMenuOpen(false)}
                 className={
                   isActive(link.href)
-                    ? "block text-sm font-medium text-accent"
-                    : "block text-sm font-medium hover:text-accent transition-colors"
+                    ? "block text-sm font-medium font-handwriting text-accent"
+                    : "block text-sm font-medium font-architect hover:text-accent transition-colors"
                 }
               >
                 {link.label}

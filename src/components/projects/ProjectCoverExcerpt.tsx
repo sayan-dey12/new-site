@@ -18,7 +18,7 @@ export default function ProjectCoverExpert({ project }: { project: Project }){
             )}
         
               {project.excerpt && (
-                <p className="text-lg text-muted-foreground mb-8">
+                <p className="font-kalam-hand text-lg text-muted-foreground mb-8">
                   {project.excerpt}
                 </p>
               )}

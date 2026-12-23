@@ -63,11 +63,11 @@ export default function FeaturedAIProjectCard({
 
               <div className="flex gap-2 mb-3 flex-wrap">
 
-                <Badge variant="secondary">
+                <Badge variant="secondary" className="font-sans">
                   {aiElement.category}
                 </Badge>
 
-                <Badge variant="outline">
+                <Badge variant="outline" className="font-sans">
                   {aiElement.status}
                 </Badge>
 
@@ -76,12 +76,12 @@ export default function FeaturedAIProjectCard({
               {/* Title clickable */}
 
               <Link href={`/ai-lab/${aiElement.slug}`}>
-                <CardTitle className="text-2xl hover:underline">
+                <CardTitle className="text-2xl font-architect hover:underline">
                   {aiElement.title}
                 </CardTitle>
               </Link>
 
-              <CardDescription className="mt-3 text-sm">
+              <CardDescription className="mt-3 text-md font-patrick-hand">
                 {aiElement.excerpt}
               </CardDescription>
 
@@ -90,7 +90,7 @@ export default function FeaturedAIProjectCard({
             {/* Highlight */}
 
             {aiElement.blog && (
-              <Link href={aiElement.blog} className="text-sm text-muted-foreground mt-4">
+              <Link href={aiElement.blog} className="text-sm text-muted-foreground font-sans mt-4">
                  <p>Blog Link</p>
               </Link>
             )}
@@ -100,7 +100,7 @@ export default function FeaturedAIProjectCard({
             <CardContent className="p-0 mt-5 flex flex-wrap gap-2">
 
               {aiElement.tags.map((tag) => (
-                <Badge key={tag} variant="secondary">
+                <Badge key={tag} variant="secondary" className="font-mono">
                   {tag}
                 </Badge>
               ))}
@@ -120,7 +120,7 @@ export default function FeaturedAIProjectCard({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Github className="mr-2 h-4 w-4" />
+                  <Github className="mr-2 h-4 w-4 font-sans" />
                   GitHub
                 </Link>
               </Button>
@@ -133,7 +133,7 @@ export default function FeaturedAIProjectCard({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <ExternalLink className="mr-2 h-4 w-4" />
+                  <ExternalLink className="mr-2 h-4 w-4 font-sans" />
                   Live Demo
                 </Link>
               </Button>

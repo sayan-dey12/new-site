@@ -8,6 +8,8 @@ import { AIElement } from "@/types/ai-lab"
 import Image from "next/image"
 import type { ComponentPropsWithoutRef } from "react"
 
+import { markdownTypography } from "@/lib/typography"
+
 export default function AIProjectContent({
   aiElement,
 }: {
@@ -15,65 +17,7 @@ export default function AIProjectContent({
 }) {
   return (
     <div
-      className="
-        prose prose-lg
-        dark:prose-invert
-        max-w-none
-        pt-6
-
-        /* Headings */
-        prose-h1:text-4xl
-        prose-h1:font-bold
-        prose-h1:mt-8
-
-        prose-h2:text-3xl
-        prose-h2:font-semibold
-        prose-h2:mt-6
-
-        prose-h3:text-2xl
-        prose-h3:font-semibold
-        prose-h3:mt-5
-
-        prose-h4:text-xl
-        prose-h4:font-medium
-        prose-h4:mt-4
-
-        prose-h5:text-lg
-        prose-h5:font-medium
-        prose-h5:mt-3
-
-        /* Horizontal rules */
-        prose-hr:border-gray-400
-        prose-hr:my-8
-        prose-hr:opacity-100
-
-        /* Tables */
-        prose-table:border
-        prose-table:border-gray-500
-
-        prose-th:border
-        prose-th:border-gray-500
-
-        prose-td:border
-        prose-td:border-gray-500
-
-        prose-th:bg-zinc-800
-        prose-th:text-white
-
-        prose-td:bg-zinc-900
-        prose-td:text-white
-
-        prose-th:px-3
-        prose-th:py-2
-
-        prose-td:px-3
-        prose-td:py-2
-
-        /* Code block conflict fix */
-        prose-pre:bg-transparent
-        prose-pre:p-0
-        prose-pre:shadow-none
-      "
+      className={`${markdownTypography} + mt-2`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}

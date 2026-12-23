@@ -23,14 +23,14 @@ export default function ProjectMeta({ project }: { project: Project }) {
 
       {project.createdAt && (
         <>
-          <span>{formatDate(project.createdAt)}</span>
+          <span className="font-mono">{formatDate(project.createdAt)}</span>
         </>
       )}
 
       {project.category && (
         <>
           <span>•</span>
-          <span className="px-2 py-0.5 bg-card border border-border rounded text-md">
+          <span className="font-handwriting px-2 py-0.5 bg-card border border-border rounded text-md">
             {project.category}
           </span>
         </>
@@ -38,7 +38,7 @@ export default function ProjectMeta({ project }: { project: Project }) {
        {project.status && (
         <>
           {/* <span>•</span> */}
-          <span className="px-2 py-0.5 bg-card border border-border rounded text-md">
+          <span className="font-mono px-2 py-0.5 bg-card border border-border rounded text-md">
             {project.status}
           </span>
         </>
@@ -48,7 +48,7 @@ export default function ProjectMeta({ project }: { project: Project }) {
         {project.tags?.map(tag => (
           <span
             key={tag}
-            className="px-3 py-1 border border-border bg-card rounded-full text-md"
+            className="font-mono px-3 py-1 border border-border bg-card rounded-full text-md"
           >
             #{tag}
           </span>

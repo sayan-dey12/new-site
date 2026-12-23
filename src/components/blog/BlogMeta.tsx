@@ -27,7 +27,7 @@ export default function BlogMeta({ blog }: { blog: BlogType }) {
         <>
           <ProtectedMetaAvatar name={blog.authorName}/>
 
-          <span className="font-medium text-foreground">
+          <span className="font-medium font-architect text-foreground">
             {blog.authorName}
           </span>
         </>
@@ -36,21 +36,21 @@ export default function BlogMeta({ blog }: { blog: BlogType }) {
       {blog.readingTime && (
         <>
           <span>•</span>
-          <span>{blog.readingTime}</span>
+          <span className="font-mono">{blog.readingTime}</span>
         </>
       )}
 
       {blog.createdAt && (
         <>
           <span>•</span>
-          <span>{formatDate(blog.createdAt)}</span>
+          <span className="font-mono">{formatDate(blog.createdAt)}</span>
         </>
       )}
 
       {blog.catagory && (
         <>
           {/* <span>•</span> */}
-          <span className="px-2 py-0.5 bg-card border border-border rounded text-md">
+          <span className="font-handwriting px-2 py-0.5 bg-card border border-border rounded text-md">
             {blog.catagory}
           </span>
         </>

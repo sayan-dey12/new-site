@@ -23,14 +23,14 @@ export default function AIProjectMeta({ AIElement }: { AIElement : AIElement }) 
 
       {AIElement.createdAt && (
         <>
-          <span>{formatDate(AIElement.createdAt)}</span>
+          <span className="font-mono">{formatDate(AIElement.createdAt)}</span>
         </>
       )}
 
       {AIElement.category && (
         <>
           <span>•</span>
-          <span className="px-2 py-0.5 bg-card border border-border rounded text-xl">
+          <span className="font-handwriting px-2 py-0.5 bg-card border border-border rounded text-xl">
             {AIElement.category}
           </span>
         </>
@@ -38,7 +38,7 @@ export default function AIProjectMeta({ AIElement }: { AIElement : AIElement }) 
        {AIElement.status && (
         <>
           {/* <span>•</span> */}
-          <span className="px-2 py-0.5 bg-card border border-border rounded text-md">
+          <span className="font-mono px-2 py-0.5 bg-card border border-border rounded text-md">
             {AIElement.status}
           </span>
         </>
@@ -48,7 +48,7 @@ export default function AIProjectMeta({ AIElement }: { AIElement : AIElement }) 
         {AIElement.tags?.map(tag => (
           <span
             key={tag}
-            className="px-3 py-1 border border-border bg-card rounded-full text-md"
+            className="font-mono px-3 py-1 border border-border bg-card rounded-full text-md"
           >
             #{tag}
           </span>
@@ -61,7 +61,7 @@ export default function AIProjectMeta({ AIElement }: { AIElement : AIElement }) 
         {AIElement.tech?.map(t => (
           <span
             key={t}
-            className="px-3 py-1 border border-border bg-card rounded-full text-md"
+            className="font-handwriting px-3 py-1 border border-border bg-card rounded-full text-md"
           >
             {t}
           </span>

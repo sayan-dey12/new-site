@@ -44,7 +44,7 @@ export default function BlogCard({
 
         <CardHeader className="gap-3">
           {/* Metadata */}
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground font-architect">
             {new Date(blog.createdAt).toLocaleDateString("en-US", {
               year: "numeric",
               month: "short",
@@ -53,11 +53,11 @@ export default function BlogCard({
             • {blog.readingTime || "5 min read"}
           </p>
 
-          <CardTitle className="line-clamp-2">
+          <CardTitle className="line-clamp-2 font-architect font-semibold">
             {blog.title}
           </CardTitle>
 
-          <CardDescription className="line-clamp-4">
+          <CardDescription className="line-clamp-4 font-patrick-hand text-md">
             {blog.excerpt}
           </CardDescription>
         </CardHeader>

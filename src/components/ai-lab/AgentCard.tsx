@@ -25,19 +25,19 @@ export default function AgentCard({
             <Bot size={20} />
           </div>
 
-          <CardTitle className="hover:underline">
+          <CardTitle className="font-architect hover:underline">
             {aiElement.title}
           </CardTitle>
 
         </CardHeader>
 
-        <CardContent className="space-y-4">
+        <CardContent className="font-patrick-hand space-y-4">
 
           <p className="text-sm text-muted-foreground">
             {aiElement.excerpt}
           </p>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="font-mono flex flex-wrap gap-2">
 
             {aiElement.tech.map((t) => (
               <Badge key={t} variant="outline">
