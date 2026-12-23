@@ -34,7 +34,7 @@ export default function BlogContent({ blog }: { blog: BlogType }) {
 
       <BorderModern />
 
-      <div className={markdownTypography}>
+      <div className={`${markdownTypography} + mt-2`}>
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           rehypePlugins={[

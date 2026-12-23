@@ -12,7 +12,7 @@ import { markdownTypography } from "@/lib/typography"
 export default function ProjectContent({ project }: { project: Project }) {
   return (
     <div
-      className={`${markdownTypography}`}
+      className={`${markdownTypography} + mt-2`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}

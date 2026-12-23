@@ -18,7 +18,7 @@ export default function AIProjectCoverExpert({ aiElement }: { aiElement: AIEleme
             )}
         
               {aiElement.excerpt && (
-                <p className="text-lg text-muted-foreground mb-8">
+                <p className="font-kalam-hand text-lg text-muted-foreground mb-8">
                   {aiElement.excerpt}
                 </p>
               )}

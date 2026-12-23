@@ -42,7 +42,7 @@ export default function AIProjectMediaSection({ aiElement }: { aiElement: AIElem
   return (
     <div className="mt-12 space-y-6">
 
-      <h2 className="text-2xl font-semibold">
+      <h2 className="font-architect text-2xl font-semibold">
         Media
       </h2>
 
