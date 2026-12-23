@@ -100,7 +100,7 @@ export default async function BlogPage({
 
       <article className="lg:col-span-3">
 
-        <h1 className="text-4xl font-bold mb-4 text-center">
+        <h1 className="font-architect text-3xl md:text-4xl font-normal leading-tight mb-4 text-center">
           {blog.title}
         </h1>
 
