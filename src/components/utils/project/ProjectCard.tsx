@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import { Project } from "@/types/project"
+import type { ProjectListItem } from "@/types/project";
 
 import {
   Card,
@@ -17,9 +17,14 @@ import { Button } from "@/components/ui/button"
 
 import { Github, ExternalLink } from "lucide-react"
 
+// type ProjectCardProps = {
+//   project: Project
+// }
+
 type ProjectCardProps = {
-  project: Project
-}
+  project: ProjectListItem;
+};
+
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
@@ -45,12 +50,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           src={project.coverImage || "/images/fallback.png"}
           alt={project.title}
           fill
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
           className="
-          object-cover
-          transition
-          duration-300
-          group-hover:scale-105
-          rounded-2xl
+            object-cover
+            transition
+            duration-300
+            group-hover:scale-105
+            rounded-2xl
           "
         />
       </Link>

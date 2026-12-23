@@ -94,7 +94,18 @@ const ProjectSchema = new mongoose.Schema<Project>(
   }
 )
 
-ProjectSchema.index({ slug: 1 })
+ProjectSchema.index({
+  published: 1,
+  createdAt: -1,
+  _id: -1,
+});
+
+ProjectSchema.index({
+  published: 1,
+  featured: 1,
+  createdAt: -1,
+  _id: -1,
+});
 
 export const ProjectModel =
   mongoose.models.Project ||

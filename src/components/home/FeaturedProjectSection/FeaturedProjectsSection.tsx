@@ -1,11 +1,13 @@
 import SectionHeader from "../SectionHeader";
-import { Project } from "@/types/project";
+//import { Project } from "@/types/project";
 import ViewAllButton from "@/components/utils/ViewAllButton";
 // import FeaturedProjectsCarousel from "./FeaturedProjectCarousel";
-import {getFeaturedProjects} from "@/lib/featuredPost"
+//import {getFeaturedProjects} from "@/lib/featuredPost"
 import { CarouselItem } from "@/components/ui/carousel";
 import FeaturedCarousel from "@/components/utils/carousel/FeaturedCarousel";
 import FeaturedProjectCard from "@/components/utils/project/FeaturedProjectCard";
+
+import { getFeaturedProjects } from "@/lib/projects";
 
 export default async function FeaturedProjectsSection() {
   // const res = await fetch(
@@ -20,7 +22,9 @@ export default async function FeaturedProjectsSection() {
   //   (p) => p.featured === true
   // );
 
-  const featuredProjects : Project[] = await getFeaturedProjects();
+  //const featuredProjects : Project[] = await getFeaturedProjects();
+
+  const featuredProjects = await getFeaturedProjects();
 
   if (featuredProjects.length === 0) return null;
 

@@ -1,10 +1,19 @@
-import { Project } from "@/types/project"
-import FeaturedProjectCard from "@/components/utils/project/FeaturedProjectCard"
-import ProjectCard from "@/components/utils/project/ProjectCard"
-import HeroProjects from "@/components/projects/HeaderSection"
-import SectionHeader from "@/components/utils/SectionHeader"
-import ShowMore from "@/components/utils/ShowMore";
-import { Metadata } from "next"
+import type { Metadata } from "next";
+
+import FeaturedProjectCard from "@/components/utils/project/FeaturedProjectCard";
+
+import HeroProjects from "@/components/projects/HeaderSection";
+
+import SectionHeader from "@/components/utils/SectionHeader";
+
+import ShowMoreProjects from "@/components/utils/project/ShowMoreProjects";
+
+import {
+  getPublishedProjects,
+  getFeaturedProjects,
+} from "@/lib/projects";
+
+export const revalidate = 300;
 
 const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
@@ -66,20 +75,28 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/project?`, {
-        cache: "no-store"
-      });
+  // const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/project?`, {
+  //       cache: "no-store"
+  //     });
     
-  const result = await res.json();
-  const projects: Project[] = result?.data ?? [];
+  // const result = await res.json();
+  // const projects: Project[] = result?.data ?? [];
 
-  const featuredProjects = projects.filter(
-    (p) => p.featured === true
-  )
+  // const featuredProjects = projects.filter(
+  //   (p) => p.featured === true
+  // )
 
   // const otherProjects = projects.filter(
   //   (p) => p.featured === false
   // )
+
+  //new fetching logic with pagination and cursor-based fetching
+
+  const [initialPage, featuredProjects] =
+    await Promise.all([
+      getPublishedProjects(),
+      getFeaturedProjects(),
+    ]);
 
   return (
     <main className="min-h-screen">
@@ -135,11 +152,13 @@ export default async function ProjectsPage() {
 
         <div>
 
-          <ShowMore initialCount={3}>
+          {/* <ShowMore initialCount={3}>
             {projects.map((project) => (
               <ProjectCard key={project._id} project={project} />
             ))}
-          </ShowMore>
+          </ShowMore> */}
+
+          <ShowMoreProjects initialPage={initialPage} />
 
         </div>
 
