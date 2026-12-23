@@ -1,6 +1,9 @@
 import { isAdmin } from "@/lib/auth"
 import { notFound } from "next/navigation"
-import { getAI } from "@/lib/ai-lab"
+import {
+  getAI,
+  getAdminAI,
+} from "@/lib/ai-lab";
 import AuthorSidebar from "@/components/blog/AuthorSidebar"
 import AIProjectMeta from "@/components/ai-lab/AIProjectMeta"
 import AIProjectCoverExpert from "@/components/ai-lab/AIProjectCoverExcerpt"
@@ -22,6 +25,10 @@ export async function generateMetadata({
   if (!aiElement) {
     return {
       title: "AI Tool Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     }
   }
 
@@ -82,10 +89,17 @@ export async function generateMetadata({
 }
 
 export default async function AIElementPage({params}:{params:Promise<{slug:string}>}) {
-    const { slug } = await params
-    const aiElement = await getAI(slug)
-    if (!aiElement) return notFound()
-    const admin = await isAdmin()
+    const { slug } = await params;
+
+    const admin = await isAdmin();
+
+    const aiElement = admin
+      ? await getAdminAI(slug)
+      : await getAI(slug);
+
+    if (!aiElement) {
+      return notFound();
+    }
 
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
     const url = `${baseUrl}/ai-lab/${aiElement.slug}`

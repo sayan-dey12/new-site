@@ -1,4 +1,8 @@
-import { getBlog } from "@/lib/blog"
+import {
+  getBlog,
+  getAdminBlog,
+} from "@/lib/blog";
+
 import { isAdmin } from "@/lib/auth"
 
 import BlogContent from "@/components/blog/BlogContent"
@@ -19,6 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!blog) {
     return {
       title: "Blog Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     }
   }
 
@@ -80,13 +88,17 @@ export default async function BlogPage({
   params: Promise<{ slug: string }>
 }) {
 
-  const { slug } = await params
+  const { slug } = await params;
 
-  const blog = await getBlog(slug)
+  const admin = await isAdmin();
 
-  if (!blog) return notFound()
+  const blog = admin
+    ? await getAdminBlog(slug)
+    : await getBlog(slug);
 
-  const admin = await isAdmin()
+  if (!blog) {
+    return notFound();
+  }
 
   const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
