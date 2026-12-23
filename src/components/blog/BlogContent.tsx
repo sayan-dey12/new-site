@@ -13,14 +13,14 @@ export default function BlogContent({
     <div>
 
       {blog.cover && (
-        <div className="relative w-full h-56 sm:h-72 md:h-96 lg:h-100 mb-8">
+        <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-muted/30 mb-8">
 
           <Image
             src={blog.cover}
             alt={blog.title || "Blog cover"}
             fill
             sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 60vw, 760px"
-            className="rounded-xl object-cover"
+            className="object-contain"
             priority
           />
 

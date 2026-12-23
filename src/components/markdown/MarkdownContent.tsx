@@ -70,10 +70,36 @@ export default function MarkdownContent({
         components={{
           table({ children }) {
             return (
-              <div className="w-full overflow-x-auto">
-                <table className="min-w-full">
+              <div className="my-6 w-full max-w-full overflow-x-auto rounded-lg border border-muted-foreground/40">
+
+                <table
+                  className="
+                    my-0
+                    min-w-full
+                    border-collapse
+                    bg-card
+                    font-patrick-hand
+
+                    [&_thead]:bg-secondary
+
+                    [&_th]:border
+                    [&_th]:border-muted-foreground/40
+                    [&_th]:px-4
+                    [&_th]:py-3
+                    [&_th]:font-architect
+                    [&_th]:text-foreground
+
+                    [&_td]:border
+                    [&_td]:border-muted-foreground/40
+                    [&_td]:px-4
+                    [&_td]:py-3
+
+                    [&_tbody_tr:hover]:bg-muted/50
+                  "
+                >
                   {children}
                 </table>
+
               </div>
             );
           },
