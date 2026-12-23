@@ -8,6 +8,8 @@ import { BlogType } from "@/types/blog"
 import Image from "next/image"
 import BorderModern from "../utils/BorderModern"
 
+import { markdownTypography } from "@/lib/typography"
+
 export default function BlogContent({ blog }: { blog: BlogType }) {
   return (
     <div>
@@ -32,22 +34,7 @@ export default function BlogContent({ blog }: { blog: BlogType }) {
 
       <BorderModern />
 
-      <div className="
-        prose
-        dark:prose-invert
-        max-w-none
-        font-patrick-hand
-        text-lg
-        prose-headings:font-architect
-        prose-headings:font-normal
-        prose-p:leading-relaxed
-        prose-blockquote:font-kalam-hand
-        prose-code:font-mono
-        prose-pre:font-mono
-        prose-table:font-patrick-hand
-        prose-code:before:content-none
-        prose-code:after:content-none
-      ">
+      <div className={markdownTypography}>
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           rehypePlugins={[
