@@ -14,7 +14,7 @@ import type {
 const PAGE_SIZE = 3;
 
 const PROJECT_CARD_FIELDS =
-  "_id title slug excerpt coverImage catagory status tags github demo featured highlight createdAt";
+  "_id title slug excerpt coverImage category status tags github demo featured highlight createdAt";
 
 type ProjectListDocument = Omit<ProjectListItem, "_id"> & {
   _id: Types.ObjectId;
