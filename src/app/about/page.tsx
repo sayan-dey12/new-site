@@ -172,7 +172,7 @@ export default function AboutPage() {
               "https://x.com/sayan_dey12",
               "https://www.instagram.com/sayan_.dey_",
             ],
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
     </section>

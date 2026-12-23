@@ -150,7 +150,7 @@ export default async function BlogPage({
             },
             mainEntityOfPage: url,
             datePublished: new Date(blog.createdAt).toISOString(),
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

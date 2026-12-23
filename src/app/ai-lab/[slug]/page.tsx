@@ -186,7 +186,7 @@ export default async function AIElementPage({params}:{params:Promise<{slug:strin
                         "@type": "InteractionCounter",
                         interactionType: "https://schema.org/UseAction",
                       },
-                    }),
+                    }).replace(/</g, "\\u003c"),
                   }}
                 />
                 

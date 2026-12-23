@@ -180,7 +180,7 @@ export default async function AILabPage() {
               "@type": "Organization",
               name: "Sayan Builds",
             },
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

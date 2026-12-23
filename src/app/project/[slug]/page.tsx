@@ -181,7 +181,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
                         "@type": "InteractionCounter",
                         interactionType: "https://schema.org/WatchAction",
                       },
-                    }),
+                    }).replace(/</g, "\\u003c"),
                   }}
                 />
                 

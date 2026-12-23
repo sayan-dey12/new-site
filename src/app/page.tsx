@@ -122,7 +122,7 @@ export default function Home() {
             "LLM Applications",
             "DevOps",
           ],
-        }),
+        }).replace(/</g, "\\u003c"),
       }}
     />
     </>

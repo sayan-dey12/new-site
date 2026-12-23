@@ -165,7 +165,7 @@ export default async function BlogsPage() {
               "@type": "Organization",
               name: "Sayan Builds",
             },
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

@@ -189,7 +189,7 @@ export default async function ProjectsPage() {
             "@type": "Organization",
             name: "Sayan Builds",
           },
-        }),
+        }).replace(/</g, "\\u003c"),
       }}
     />
 
