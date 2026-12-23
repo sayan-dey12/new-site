@@ -19,7 +19,7 @@ export default function Navbar() {
             text-2xl
             font-bold
             text-foreground
-            hover:text-accent
+            hover:text-ink
             transition-colors
             font-architect
           "

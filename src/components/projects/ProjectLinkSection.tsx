@@ -21,7 +21,7 @@ export default function ProjectLinksSection({ project }: { project: Project }) {
         <a
           href={project.demo}
           target="_blank"
-          className="font-mono px-4 py-2 rounded-lg bg-accent border border-border shadow-sm backdrop-blur-sm text-accent-foreground hover:bg-purple-700"
+          className="font-mono px-4 py-2 rounded-lg bg-accent border border-border shadow-sm backdrop-blur-sm text-accent-foreground hover:bg-primary/90"
         >
           Live Demo
         </a>

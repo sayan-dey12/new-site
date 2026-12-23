@@ -33,7 +33,7 @@ export default function FeaturedProjectCard({project}: {project:Project}) {
         {/* Content */}
         <CardContent className="p-8 flex flex-col justify-center">
 
-          <p className="text-accent text-sm mb-2">
+          <p className="text-ink text-sm mb-2">
             Featured Project
           </p>
 
