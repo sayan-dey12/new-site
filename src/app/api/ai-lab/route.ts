@@ -74,6 +74,18 @@ export async function GET( req: NextRequest){
             )
             : 50;
         const showAll = req.nextUrl.searchParams.get("all");
+        if (
+          showAll === "true" &&
+          !(await isAdmin())
+        ) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: "Unauthorized",
+            },
+            { status: 401 }
+          );
+        }
         const filter = showAll === "true" ? {} : { published: true}
         const aiElement = await AIElementModel.find(filter)
             .sort({ createdAt: -1, _id: -1 })

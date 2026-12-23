@@ -8,37 +8,80 @@ export const runtime = "nodejs";
 import { revalidatePath } from "next/cache";
 import { isAdmin } from "@/lib/auth";
 
-export async function GET(req: Request , {params}:{params:Promise<{slug: string}>}){
-    try {
-        await connectDB();
-        const { slug } = await params;
-        const project = await ProjectModel.findOneAndUpdate({slug} , {$inc: {views: 1}} , {new: true})
-        if(!project){
-            return NextResponse.json({ 
-                success: false,
-                error: "Project not found" },
-                { status: 404 })
-        }
-        return NextResponse.json(
-            {
-                success: true,
-                data: project
-            },
-            {
-                status: 200
-            }
-        )
-    } catch (error) {
-        console.error(error)
-        return NextResponse.json(
-            {
-                success: false,
-                error: "Error in finding the data"
-            },
-            {status: 500}
-        )
+import { getProject } from "@/lib/project";
+
+export async function GET(
+  _req: Request,
+  { params }: {
+    params: Promise<{ slug: string }>
+  }
+) {
+  try {
+
+    const { slug } = await params;
+
+    const project = await getProject(slug);
+
+    if (!project) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Project not found",
+        },
+        { status: 404 }
+      );
     }
+
+    return NextResponse.json({
+      success: true,
+      data: project,
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Failed to retrieve project",
+      },
+      { status: 500 }
+    );
+  }
 }
+
+// export async function GET(req: Request , {params}:{params:Promise<{slug: string}>}){
+//     try {
+//         await connectDB();
+//         const { slug } = await params;
+//         const project = await ProjectModel.findOneAndUpdate({slug} , {$inc: {views: 1}} , {new: true})
+//         if(!project){
+//             return NextResponse.json({ 
+//                 success: false,
+//                 error: "Project not found" },
+//                 { status: 404 })
+//         }
+//         return NextResponse.json(
+//             {
+//                 success: true,
+//                 data: project
+//             },
+//             {
+//                 status: 200
+//             }
+//         )
+//     } catch (error) {
+//         console.error(error)
+//         return NextResponse.json(
+//             {
+//                 success: false,
+//                 error: "Error in finding the data"
+//             },
+//             {status: 500}
+//         )
+//     }
+// }
 
 
 export async function PUT(req: Request , {params}:{params:Promise<{slug: string}>}){
@@ -110,6 +153,15 @@ export async function PUT(req: Request , {params}:{params:Promise<{slug: string}
 export async function DELETE(req: Request,{ params }: { params: Promise<{ slug: string }> }) {
   
     try {
+        if (!(await isAdmin())) {
+            return NextResponse.json(
+                {
+                success: false,
+                error: "Unauthorized",
+                },
+                { status: 401 }
+            );
+        }
         await connectDB()
 
         const { slug } = await params;
