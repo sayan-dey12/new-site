@@ -70,6 +70,8 @@ export const metadata: Metadata = {
   },
 }
 
+export const revalidate = 300;
+
 export default async function BlogsPage() {
 
   const [blogs, featuredBlog, totalBlogs] = await Promise.all([
