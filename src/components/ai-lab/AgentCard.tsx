@@ -20,7 +20,7 @@ export default function AgentCard({
   return (
     <Link href={`/ai-lab/${aiElement.slug}`} className="block h-full">
 
-      <Card className="group h-full overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer">
+      <Card className="notebook-card notebook-card-hover group h-full overflow-hidden cursor-pointer">
 
         {/* Cover Image */}
 

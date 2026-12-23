@@ -29,15 +29,7 @@ type ProjectCardProps = {
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card
-      className="
-      group
-      overflow-hidden
-      transition
-      duration-300
-      hover:shadow-lg
-      hover:-translate-y-1
-      px-1.5
-    "
+      className="notebook-card notebook-card-hover group h-full overflow-hidden cursor-pointer"
     >
 
       {/* Image (clickable) */}

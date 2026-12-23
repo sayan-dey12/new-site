@@ -20,7 +20,7 @@ export default function ExperimentCard({
   aiElement: AIListItem
 }) {
   return (
-    <Card className="group bg-card border border-border shadow-sm backdrop-blur-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+    <Card className="notebook-card notebook-card-hover group h-full overflow-hidden cursor-pointer">
 
       {/* Image clickable */}
 

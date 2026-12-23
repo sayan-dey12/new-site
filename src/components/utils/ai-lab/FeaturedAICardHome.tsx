@@ -26,14 +26,7 @@ export default function FeaturedAIProjectCard({
 }: FeaturedProjectCardProps) {
   return (
     <Card
-      className="
-      overflow-hidden
-      transition
-      duration-300
-      hover:shadow-xl
-      bg-card
-      px-3
-    "
+      className="notebook-card notebook-card-hover group h-full overflow-hidden cursor-pointer"
     >
       <div className="grid md:grid-cols-2">
 

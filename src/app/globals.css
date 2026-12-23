@@ -255,3 +255,76 @@ html {
 
   background-size: 32px 32px;
 } 
+
+/* Pencil outline cards */
+
+.notebook-card {
+  position: relative;
+
+  background-color: var(--card);
+
+  border: 1.5px solid var(--pencil);
+
+  border-radius:
+    4px 12px 6px 10px /
+    10px 5px 13px 6px;
+
+  box-shadow:
+    2px 3px 0 rgb(var(--shadow-color) / 0.08);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.notebook-card::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+
+  border: 1px solid var(--pencil);
+
+  border-radius:
+    7px 5px 9px 4px /
+    4px 9px 5px 10px;
+
+  opacity: 0.25;
+
+  pointer-events: none;
+}
+
+/* Only animate interactive cards */
+
+@media (hover: hover) {
+  .notebook-card-hover:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--ink);
+
+    box-shadow:
+      3px 5px 0 rgb(var(--shadow-color) / 0.12);
+  }
+}
+
+.notebook-card-hover:focus-within {
+  border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook-card {
+    transition: none;
+  }
+
+  .notebook-card-hover:hover {
+    transform: none;
+  }
+}
+
+.pencil-badge {
+  border: 1px solid var(--pencil);
+
+  border-radius:
+    3px 7px 4px 6px /
+    6px 3px 7px 4px;
+}
