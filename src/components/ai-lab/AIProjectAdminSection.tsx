@@ -6,8 +6,11 @@ import { useState } from "react"
 import { toast } from "react-hot-toast"
 
 type Props = {
-  aiElement: AIElement
-}
+  aiElement: Pick<
+    AIElement,
+    "slug" | "featured" | "published"
+  >;
+};
 
 export default function AIProjectAdminSection({ aiElement }: Props) {
 
@@ -30,7 +33,7 @@ export default function AIProjectAdminSection({ aiElement }: Props) {
 
       toast.success("AI Project deleted")
 
-      router.push("/ai-lab")
+      router.push("/admin/ai-lab")
       router.refresh()
 
     } catch (error) {

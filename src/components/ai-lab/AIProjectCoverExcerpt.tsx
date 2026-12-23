@@ -6,12 +6,13 @@ export default function AIProjectCoverExpert({ aiElement }: { aiElement: AIEleme
     return(
         <>
         {aiElement.coverImage && (
-              <div className="relative w-full h-100 mb-8">
+              <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-muted/30 mb-8">
                 <Image
                   src={aiElement.coverImage}
                   alt={aiElement.title || "AI Project cover"}
                   fill
-                  className="rounded-xl object-cover"
+                  sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 60vw, 760px"
+                  className="object-contain"
                   priority
                 />
               </div>

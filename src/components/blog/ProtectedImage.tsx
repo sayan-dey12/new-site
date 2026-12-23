@@ -8,7 +8,6 @@ export default function ProtectedImage(){
         width={96}
         height={96}
         sizes="96px"
-        priority
         draggable={false}
         className="h-24 w-24 rounded-2xl object-cover"
       />

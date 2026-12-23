@@ -1,13 +1,12 @@
-// import dns from "node:dns"; 
 import "server-only";
 import mongoose from "mongoose";
-
-// dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const MONGO_URI = process.env.MONGO_URI;
 
 if (!MONGO_URI) {
-  throw new Error("Please define the MONGO_URI environment variable");
+  throw new Error(
+    "Please define the MONGO_URI environment variable"
+  );
 }
 
 type MongooseCache = {
@@ -30,18 +29,23 @@ if (!global.mongooseCache) {
   global.mongooseCache = cached;
 }
 
-export async function connectDB(): Promise<typeof mongoose> {
-  // Already connected
-  if (cached.conn && mongoose.connection.readyState === 1) {
+export async function connectDB(): Promise<
+  typeof mongoose
+> {
+  if (
+    cached.conn &&
+    mongoose.connection.readyState === 1
+  ) {
     return cached.conn;
   }
 
-  // Connection is already being established
   if (cached.promise) {
     return cached.promise;
   }
 
-  cached.promise = mongoose.connect(MONGO_URI as string);
+  cached.promise = mongoose.connect(
+    MONGO_URI as string
+  );
 
   try {
     cached.conn = await cached.promise;
@@ -52,9 +56,10 @@ export async function connectDB(): Promise<typeof mongoose> {
   } catch (error) {
     console.error("Database connection failed:", error);
 
-    cached.promise = null;
     cached.conn = null;
 
     throw error;
+  } finally {
+    cached.promise = null;
   }
 }

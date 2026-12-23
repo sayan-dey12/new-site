@@ -1,11 +1,12 @@
 import BlogCard from "../../utils/blogs/BlogCard";
-import { BlogType } from "@/types/blog";
+//import { BlogType } from "@/types/blog";
 import SectionHeader from "../SectionHeader";
 import ViewAllButton from "@/components/utils/ViewAllButton";
 // import BlogCarousel from "./BlogCarousal";
-import { getLatestBlogs } from "@/lib/featuredPost";
+//import { getLatestBlogs } from "@/lib/featuredPost";
 import { CarouselItem } from "@/components/ui/carousel";
 import FeaturedCarousel from "@/components/utils/carousel/FeaturedCarousel";
+import { getPublishedBlogs } from "@/lib/blogs";
 
 export default async function BlogSection() {
   // const res = await fetch(
@@ -16,7 +17,11 @@ export default async function BlogSection() {
   // const result = await res.json();
   // const blogs: BlogType[] = result?.data ?? [];
 
-  const blogs: BlogType[] = await getLatestBlogs(3);
+  //const blogs: BlogType[] = await getLatestBlogs(3);
+
+  const blogs = await getPublishedBlogs({
+    limit: 3,
+  });
   return (
     <section className="pb-2">
       <div className="max-w-6xl mx-auto px-5">

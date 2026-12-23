@@ -6,8 +6,11 @@ import { useState } from "react"
 import { toast } from "react-hot-toast"
 
 type Props = {
-  blog: BlogType
-}
+  blog: Pick<
+    BlogType,
+    "slug" | "featured" | "published"
+  >;
+};
 
 export default function BlogAdminSection({ blog }: Props) {
 
@@ -30,7 +33,7 @@ export default function BlogAdminSection({ blog }: Props) {
 
       toast.success("Blog deleted")
 
-      router.push("/blogs")
+      router.push("/admin/blogs")
       router.refresh()
 
     } catch (error) {
