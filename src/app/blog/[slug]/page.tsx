@@ -125,7 +125,10 @@ export default async function BlogPage({
 
         <BlogContent blog={blog} />
 
-        <BlogTags blog={blog} />
+        <BlogTags
+          blog={blog} 
+          trackViews={!admin}
+         />
 
         {/* STRUCTURED DATA */}
         <script
