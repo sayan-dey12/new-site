@@ -14,7 +14,7 @@ export default function ProofOfWorkSection() {
         <SectionHeader
           title="Proof of Work"
           subtitle="From real-world business software to custom AI platforms and distributed backend systems — a look at the engineering problems I work on."
-          variant="yellow"
+          variant="yellow" 
         />
 
         {/* 📱 MOBILE → CAROUSEL */}
