@@ -1,5 +1,13 @@
 import { Project } from "@/types/project"
 
+import { Button } from "@/components/ui/button";
+
+import {
+  Github,
+  ArrowUpRight,
+  BookOpen,
+} from "lucide-react";
+
 export default function ProjectLinksSection({ project }: { project: Project }) {
 
   if (!project.github && !project.demo &&!project.highlight) return null
@@ -8,33 +16,54 @@ export default function ProjectLinksSection({ project }: { project: Project }) {
     <div className="mt-10 flex flex-wrap gap-4">
 
       {project.github && (
-        <a
-          href={project.github}
-          target="_blank"
-          className="font-mono px-4 py-2 rounded-lg bg-card border border-border shadow-sm backdrop-blur-sm text-card-foreground hover:opacity-90"
+        <Button
+          asChild
+          variant="outline"
+          className="notebook-button"
         >
-          View Source
-        </a>
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github />
+            View Source
+          </a>
+        </Button>
       )}
 
       {project.demo && (
-        <a
-          href={project.demo}
-          target="_blank"
-          className="font-mono px-4 py-2 rounded-lg bg-accent border border-border shadow-sm backdrop-blur-sm text-accent-foreground hover:bg-primary/90"
+        <Button
+          asChild
+          variant="default"
+          className="notebook-button"
         >
-          Live Demo
-        </a>
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live Demo
+            <ArrowUpRight />
+          </a>
+        </Button>
       )}
 
       {project.highlight && (
-        <a
-          href={project.highlight}
-          target="_blank"
-          className="font-mono px-4 py-2 rounded-lg bg-card border border-border shadow-sm backdrop-blur-sm text-card-foreground hover:opacity-90"
+        <Button
+          asChild
+          variant="outline"
+          className="notebook-button"
         >
-          View Blog About It
-        </a>
+          <a
+            href={project.highlight}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <BookOpen />
+            View Blog About It
+          </a>
+        </Button>
       )}
 
     </div>

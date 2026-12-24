@@ -1,5 +1,13 @@
 import { AIElement } from "@/types/ai-lab"
 
+import { Button } from "@/components/ui/button";
+
+import {
+  Github,
+  ArrowUpRight,
+  BookOpen,
+} from "lucide-react";
+
 export default function AIProjectLinksSection({ aiElement }: { aiElement: AIElement }) {
 
   if (!aiElement.github && !aiElement.demo &&!aiElement.blog) return null
@@ -8,33 +16,54 @@ export default function AIProjectLinksSection({ aiElement }: { aiElement: AIElem
     <div className="mt-10 flex flex-wrap gap-4">
 
       {aiElement.github && (
-        <a
-          href={aiElement.github}
-          target="_blank"
-          className="font-mono px-4 py-2 rounded-lg bg-card border border-border shadow-sm backdrop-blur-sm text-card-foreground hover:opacity-90"
+        <Button
+          asChild
+          variant="outline"
+          className="notebook-button"
         >
-          View Source
-        </a>
+          <a
+            href={aiElement.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github />
+            View Source
+          </a>
+        </Button>
       )}
 
       {aiElement.demo && (
-        <a
-          href={aiElement.demo}
-          target="_blank"
-          className="font-mono px-4 py-2 rounded-lg bg-accent border border-border shadow-sm backdrop-blur-sm text-accent-foreground hover:bg-primary/90"
+        <Button
+          asChild
+          variant="default"
+          className="notebook-button"
         >
-          Live Demo
-        </a>
+          <a
+            href={aiElement.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live Demo
+            <ArrowUpRight />
+          </a>
+        </Button>
       )}
 
       {aiElement.blog && (
-        <a
-          href={aiElement.blog}
-          target="_blank"
-          className="font-mono px-4 py-2 rounded-lg bg-card border border-border shadow-sm backdrop-blur-sm text-card-foreground hover:opacity-90"
+        <Button
+          asChild
+          variant="outline"
+          className="notebook-button"
         >
-          View Blog About It
-        </a>
+          <a
+            href={aiElement.blog}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <BookOpen />
+            View Blog
+          </a>
+        </Button>
       )}
 
     </div>
