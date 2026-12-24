@@ -20,12 +20,22 @@ export default function AuthorSidebar() {
         <ProtectedImage />
       </div>
 
-      {/* Bio */}
-      <p className="font-patrick-hand text-lg leading-relaxed text-muted-foreground">
-        Builder, problem solver, and someone who loves turning ideas into fast, real-world products.
-        <br />
-        I explore full-stack engineering , AI , systems , and everything that helps me become a better developer.
-      </p>
+      <div className="
+        font-patrick-hand text-lg
+        leading-relaxed text-muted-foreground space-y-3
+      ">
+
+        <p>
+          I&apos;m Sayan Dey, a final-year CSE student focused on software engineering,
+          applied AI, and scalable backend systems.
+        </p>
+
+        <p>
+          I write about the problems I solve, the systems I build,
+          and the engineering concepts I discover along the way.
+        </p>
+
+      </div>
 
       
 

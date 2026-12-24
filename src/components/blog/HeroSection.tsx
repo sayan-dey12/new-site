@@ -10,7 +10,7 @@ export default function HeroBlogs({ latest }: Props) {
   return (
     <NotebookPageHeader
       title="Blogs"
-      description="Tutorials, deep dives, and practical engineering content crafted for builders."
+      description="Engineering notes, technical deep dives, and discoveries from my work in software development, AI engineering, and system design."
       variant="yellow"
     >
       {latest && <LatestPreview latest={latest} />}
