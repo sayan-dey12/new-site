@@ -254,10 +254,7 @@ export default function ShowMoreBlogs({
         role="search"
         aria-label="Search blog articles"
         onSubmit={handleSearch}
-        className="
-          max-w-2xl mx-auto
-          space-y-3
-        "
+        className="max-w-2xl mx-auto space-y-3"
       >
 
         <div className="
@@ -265,14 +262,23 @@ export default function ShowMoreBlogs({
           items-stretch gap-3
         ">
 
-          <div className="relative flex-1 min-w-0">
+          {/* SEARCH INPUT CONTAINER */}
 
-            <Search className="
-              absolute left-4 top-1/2
-              -translate-y-1/2
-              size-5 text-muted-foreground
-              pointer-events-none
-            " />
+          <div className="
+            notebook-input
+            flex flex-1 items-center
+            min-w-0 gap-3 px-4 py-2
+            focus-within:ring-2
+            focus-within:ring-ring
+          ">
+
+            <Search
+              aria-hidden="true"
+              className="
+                size-5 shrink-0
+                text-muted-foreground
+              "
+            />
 
             <input
               type="search"
@@ -287,16 +293,19 @@ export default function ShowMoreBlogs({
               aria-label="Search articles"
               placeholder="Search my notebook..."
               className="
-                notebook-input
-                w-full pl-12 pr-4 py-3
-                outline-none
-                focus-visible:ring-2
-                focus-visible:ring-ring
+                flex-1 min-w-0 w-full
+                bg-transparent
+                border-0 outline-none
+                font-patrick-hand text-lg
+                text-foreground
+                placeholder:text-muted-foreground
                 disabled:opacity-60
               "
             />
 
           </div>
+
+          {/* SEARCH BUTTON */}
 
           <Button
             type="submit"
@@ -304,6 +313,7 @@ export default function ShowMoreBlogs({
             className="
               notebook-button
               bg-primary text-primary-foreground
+              h-auto min-h-12 px-5
             "
           >
             {pending === "search" ? (
@@ -319,13 +329,18 @@ export default function ShowMoreBlogs({
             )}
           </Button>
 
+          {/* CLEAR BUTTON */}
+
           {(query || isSearching) && (
             <Button
               type="button"
               variant="outline"
               disabled={loading}
               onClick={handleClearSearch}
-              className="notebook-button"
+              className="
+                notebook-button
+                h-auto min-h-12
+              "
             >
               <X />
               Clear
