@@ -7,6 +7,7 @@ export default function UpcomingSection({
 }: {
   aiElement: AIIdeaItem[];
 }) {
+  if (aiElement.length === 0) return null;
   return (
     <section className="space-y-10">
 
@@ -16,12 +17,13 @@ export default function UpcomingSection({
 
         <h2 className="font-architect text-3xl">
           <span className="sketch-underline">
-            Upcoming Experiments
+            Research Notebook
           </span>
         </h2>
 
         <p className="font-handwriting text-xl text-muted-foreground max-w-xl mx-auto">
-          Ideas in my notebook that I want to explore next.
+          Ideas, architectural questions, and research directions
+          I want to explore next.
         </p>
 
       </div>

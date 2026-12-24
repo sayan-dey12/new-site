@@ -13,7 +13,7 @@ export default function ProofOfWorkSection() {
 
         <SectionHeader
           title="Proof of Work"
-          subtitle="Demonstrating practical experience in building scalable, intelligent and production-grade systems."
+          subtitle="From real-world business software to custom AI platforms and distributed backend systems — a look at the engineering problems I work on."
           variant="underline"
         />
 

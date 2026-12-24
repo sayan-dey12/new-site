@@ -33,7 +33,7 @@ export default async function FeaturedProjectsSection() {
       <div className="max-w-6xl mx-auto px-5">
         <SectionHeader
           title="Featured Projects"
-          subtitle="Selected projects demonstrating real-world engineering and product development."
+          subtitle="Selected work reflecting my approach to software architecture, real-world engineering problems, and intelligent product development."
           variant="blue"
         />
 

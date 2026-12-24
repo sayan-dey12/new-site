@@ -10,26 +10,19 @@ import ProofOfWorkSection from "@/components/home/proofOfWorkSection/ProofOfWork
 import TechStackSection from "@/components/home/techStack/TechStackSection";
 import { Metadata } from "next"
 
+import { siteIdentity } from "@/lib/siteIdentity";
+
 const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
 
-  title: "Sayan Dey | Full Stack Developer & AI Engineer",
+  title: siteIdentity.title,
 
-  description:
-    "Hi, I'm Sayan Dey. I build full-stack applications, AI tools, and scalable backend systems. Explore my projects, blogs, and AI lab.",
+  description: siteIdentity.description,
 
-  keywords: [
-    "Sayan Dey",
-    "full stack developer",
-    "AI engineer",
-    "developer portfolio",
-    "Next.js developer",
-    "backend developer",
-    "AI projects",
-  ],
+  keywords: siteIdentity.keywords,
 
   robots: {
     index: true,
@@ -90,9 +83,11 @@ export default function Home() {
           name: "Sayan Dey",
           url: baseUrl,
 
+          description: siteIdentity.description,
+
           image: `${baseUrl}/default.jpg`,
 
-          jobTitle: "Full Stack Developer & AI Engineer",
+          jobTitle: siteIdentity.professionalTitle,
 
           mainEntityOfPage: {
             "@type": "WebPage",
@@ -112,15 +107,22 @@ export default function Home() {
           },
 
           knowsAbout: [
-            "Full Stack Development",
-            "Next.js",
-            "TypeScript",
-            "Backend Systems",
-            "WebSockets",
-            "Redis",
+            "Software Engineering",
+            "Full-Stack Development",
+            "Backend Engineering",
+            "System Design",
+            "Distributed Systems",
             "Artificial Intelligence",
-            "LLM Applications",
-            "DevOps",
+            "AI Engineering",
+            "Retrieval-Augmented Generation",
+            "Multi-Agent Systems",
+            "Python",
+            "TypeScript",
+            "FastAPI",
+            "Next.js",
+            "PostgreSQL",
+            "Docker",
+            "Machine Learning",
           ],
         }).replace(/</g, "\\u003c"),
       }}

@@ -13,6 +13,8 @@ import {
   getUpcomingIdeas,
 } from "@/lib/ai-labs";
 
+import { siteIdentity } from "@/lib/siteIdentity";
+
 import NotebookSectionHeading from "@/components/utils/NotebookSectionHeading";
 
 export const revalidate = 300;
@@ -20,20 +22,12 @@ export const revalidate = 300;
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
 
 export const metadata: Metadata = {
-  title: "AI Lab | Free AI Tools & Experiments | Sayan Builds",
+  title: `AI Lab | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
 
   description:
-    "Explore AI tools, experiments, and intelligent agents built by Sayan. Try chatbots, automation tools, and cutting-edge AI projects.",
-
-  keywords: [
-    "AI tools",
-    "free AI tools",
-    "AI experiments",
-    "AI agents",
-    "machine learning projects",
-    "developer AI tools",
-    "Research on AI",
-  ],
+  "Explore Sayan Dey's AI engineering work, intelligent agents, retrieval-augmented generation, language modelling experiments, and applied AI research.",
+    
+  keywords: siteIdentity.keywords,
 
   authors: [{ name: "Sayan Dey" }],
 
@@ -47,9 +41,9 @@ export const metadata: Metadata = {
   ),
 
   openGraph: {
-    title: "AI Lab | Sayan Builds",
+    title: `AI Lab | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
     description:
-      "Explore AI tools, experiments, and intelligent agents built by Sayan.",
+      "Explore Sayan Dey's AI engineering work, intelligent agents, retrieval-augmented generation, language modelling experiments, and applied AI research.",
     url: "/ai-lab",
     siteName: "Sayan Builds",
     images: [
@@ -64,9 +58,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "AI Lab | Sayan Builds",
+    title: `AI Lab | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
     description:
-      "Explore AI tools, experiments, and intelligent agents built by Sayan.",
+      "Explore Sayan Dey's AI engineering work, intelligent agents, retrieval-augmented generation, language modelling experiments, and applied AI research.",
     images: ["/default.jpg"],
   },
 
@@ -110,7 +104,7 @@ export default async function AILabPage() {
       >
 
         <NotebookSectionHeading
-          title="Experiments & Tools"
+          title="AI Systems, Experiments & Research"
           variant="green"
           className="text-center"
         />
@@ -127,7 +121,7 @@ export default async function AILabPage() {
       <section className="space-y-10">
 
         <NotebookSectionHeading
-          title="AI Agents"
+          title="Agentic Systems"
           variant="blue"
           className="text-center"
         />

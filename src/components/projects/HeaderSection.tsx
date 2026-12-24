@@ -4,7 +4,7 @@ export default function HeroProjects() {
   return (
     <NotebookPageHeader
       title="Projects"
-      description="A collection of projects where I explore scalable backend systems, real-time applications, AI tools, and modern full-stack development."
+      description="A collection of systems I've designed and built, ranging from real-world business software and custom AI platforms to distributed backend services and developer tools."
       variant="blue"
     />
   );

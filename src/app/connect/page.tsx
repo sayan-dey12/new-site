@@ -1,9 +1,11 @@
 import ContactCard from "@/components/home/CTA/ContactCard";
 
+import { siteIdentity } from "@/lib/siteIdentity";
+
 export const metadata = {
-  title: "Connect with Me | Sayan Builds",
+  title: `Connect with Me | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
   description:
-    "Get in touch with Sayan Dey for collaborations, projects, or networking opportunities.",
+    "Connect with Sayan Dey for software engineering opportunities, AI engineering roles, technical collaborations, and professional networking.",
 };
 
 export default function ConnectPage() {

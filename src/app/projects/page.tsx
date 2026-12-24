@@ -13,6 +13,8 @@ import {
   getFeaturedProjects,
 } from "@/lib/projects";
 
+import { siteIdentity } from "@/lib/siteIdentity";
+
 export const revalidate = 300;
 
 const baseUrl =
@@ -21,20 +23,12 @@ const baseUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
 
-  title: "Projects | Full Stack & AI Projects | Sayan Builds",
+  title: `Projects | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
 
   description:
-    "Explore full-stack, backend, and AI projects built by Sayan. Includes chat apps, system design projects, and scalable applications.",
+    "Explore real-world business platforms, custom AI systems, distributed backend services, and software engineering projects built by Sayan Dey.",
 
-  keywords: [
-    "developer projects",
-    "full stack projects",
-    "AI projects",
-    "system design projects",
-    "Next.js projects",
-    "backend projects",
-    "portfolio projects",
-  ],
+  keywords: siteIdentity.keywords,
 
   authors: [{ name: "Sayan Dey" }],
 
@@ -44,9 +38,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Projects | Sayan Builds",
+    title: `Projects | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
     description:
-      "Explore full-stack, backend, and AI projects built by Sayan.",
+      "Explore real-world business platforms, custom AI systems, distributed backend services, and software engineering projects built by Sayan Dey.",
     url: `${baseUrl}/projects`,
     siteName: "Sayan Builds",
     images: [
@@ -61,9 +55,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Projects | Sayan Builds",
+    title: `Projects | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
     description:
-      "Explore full-stack, backend, and AI projects built by Sayan.",
+      "Explore real-world business platforms, custom AI systems, distributed backend services, and software engineering projects built by Sayan Dey.",
     images: [`${baseUrl}/default.jpg`],
   },
 
@@ -119,7 +113,7 @@ export default async function ProjectsPage() {
 
           <SectionHeader
             title="Featured Projects"
-            subtitle="A selection of my most significant and impactful projects, showcasing my skills and expertise in various technologies and domains."
+            subtitle="Selected engineering work showcasing practical problem-solving, software architecture, and intelligent product development."
           />
 
         </div>
@@ -145,7 +139,7 @@ export default async function ProjectsPage() {
         <div>
           <SectionHeader
             title="All Projects"
-            subtitle="A comprehensive list of all my projects, including both featured and non-featured ones, demonstrating the breadth and depth of my work across different technologies and domains."
+            subtitle="Explore my engineering journey through full-stack applications, AI platforms, backend systems, and developer tools."
           />
 
         </div>

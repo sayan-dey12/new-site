@@ -28,7 +28,7 @@ export default async function BlogSection() {
         
         <SectionHeader
           title="Latest Blogs"
-          subtitle="Fresh posts about full-stack development, AI/ML experiments, and what I’m learning."
+          subtitle="Technical notes, discoveries, and lessons from building software, intelligent systems, and backend architectures."
           variant="yellow"
         />
 

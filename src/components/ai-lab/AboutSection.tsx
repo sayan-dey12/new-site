@@ -10,17 +10,30 @@ export default function AboutAI() {
         variant="underline"
       />
 
-      <p className="
-        font-handwriting
-        text-xl
-        leading-relaxed
-        text-muted-foreground
+      <div className="
+        font-handwriting text-xl
+        leading-relaxed text-muted-foreground space-y-4
       ">
-        AI Lab is my experimental space where I build and test
-        AI-powered systems. I explore large language models,
-        autonomous agents, and developer tools that automate
-        workflows and enhance productivity.
-      </p>
+
+        <p>
+          AI Lab is where I explore artificial intelligence
+          from both engineering and research perspectives.
+        </p>
+
+        <p>
+          My work ranges from developing custom AI agents and
+          retrieval-augmented generation systems to experimenting
+          with neural language models and multi-agent architectures.
+        </p>
+
+        <p>
+          The goal is to move beyond simply consuming AI APIs
+          and understand how intelligent systems can be designed,
+          implemented, evaluated, and integrated into real-world
+          applications.
+        </p>
+
+      </div>
 
       <BorderModern />
 

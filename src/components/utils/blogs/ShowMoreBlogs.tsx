@@ -389,7 +389,7 @@ export default function ShowMoreBlogs({
                   ? "article"
                   : "articles"
               } for "${activeQuery}"`
-            : "Explore my technical notes and discoveries."}
+            : "Explore my notes on software engineering, artificial intelligence, and system architecture."}
         </p>
 
       </div>
