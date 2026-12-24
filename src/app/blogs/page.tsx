@@ -7,7 +7,10 @@ import HeroBlogs from "@/components/blog/HeroSection";
 //import { BlogListItem} from "@/types/blog";
 //import { BlogType } from "@/types/blog";
 import { Metadata } from "next"
-import { getPublishedBlogs, getFeaturedBlog, getPublishedBlogCount } from "@/lib/blogs";
+import {
+  getPublishedBlogPage,
+  getFeaturedBlog,
+} from "@/lib/blogs";
 import ShowMoreBlogs from "@/components/utils/blogs/ShowMoreBlogs";
 
 // export const dynamic = "force-dynamic";
@@ -74,11 +77,11 @@ export const revalidate = 300;
 
 export default async function BlogsPage() {
 
-  const [blogs, featuredBlog, totalBlogs] = await Promise.all([
-    getPublishedBlogs({ skip: 0, limit: 6 }),
-    getFeaturedBlog(),
-    getPublishedBlogCount(),
-  ]);
+  const [initialPage, featuredBlog] =
+    await Promise.all([
+      getPublishedBlogPage(),
+      getFeaturedBlog(),
+    ]);
   
   // const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/blog`, {
   //   cache: "no-store"
@@ -95,12 +98,12 @@ export default async function BlogsPage() {
     
     <main className="min-h-screen">
 
-      <div className="max-w-6xl mx-auto px-6 py-6">
+      <div className="max-w-6xl mx-auto px-6 py-6 space-y-10">
 
         {/* Hero Section */}
-        <section className="text-center mb-16">
+        <section className="text-center">
 
-          <HeroBlogs latest = {blogs[0]}/>
+          <HeroBlogs latest = {initialPage.blogs[0]}/>
 
           {/* Search */}
           <div className="mt-8">
@@ -132,8 +135,12 @@ export default async function BlogsPage() {
         {/* Blog Grid */}
         <section>
             <ShowMoreBlogs
-              initialBlogs={blogs}
-              totalBlogs={totalBlogs}
+              initialPage={initialPage}
+              featured={
+                <FeaturedSection
+                  blog={featuredBlog ?? undefined}
+                />
+              }
             />
         </section>
 
