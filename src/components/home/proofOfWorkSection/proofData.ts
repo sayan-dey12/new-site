@@ -1,33 +1,47 @@
 import {
-  Cpu,
+  Code2,
   Brain,
+  Server,
+  FlaskConical,
   Activity,
-  Server
+  Container,
 } from "lucide-react";
 
 export const proofItems = [
   {
-    title: "Full-Stack Systems",
+    title: "Full-Stack Engineering",
     description:
-      "Building scalable applications using Next.js, Node.js and modern databases.",
-    icon: Cpu,
+      "Building end-to-end applications, business management platforms, and custom software with modern frontend and backend architectures.",
+    icon: Code2,
   },
   {
     title: "AI Engineering",
     description:
-      "Developing AI agents, LLM tools and intelligent automation systems.",
+      "Developing custom AI platforms, intelligent agents, RAG pipelines, and LLM-powered automation workflows.",
     icon: Brain,
   },
   {
-    title: "Real-Time Applications",
+    title: "Backend & System Design",
     description:
-      "Experience with WebSockets, Redis and live communication systems.",
+      "Designing modular APIs, asynchronous workflows, distributed services, and scalable backend architectures.",
+    icon: Server,
+  },
+  {
+    title: "Applied AI Research",
+    description:
+      "Exploring neural language models, retrieval architectures, multi-agent intelligence, and evidence-grounded AI systems.",
+    icon: FlaskConical,
+  },
+  {
+    title: "Real-Time & Distributed Systems",
+    description:
+      "Working with WebSockets, event-driven architectures, Pub/Sub messaging, reverse proxies, and load balancing.",
     icon: Activity,
   },
   {
-    title: "DevOps & Infrastructure",
+    title: "Infrastructure & Performance",
     description:
-      "Dockerized deployments, Linux environments and scalable backend setup.",
-    icon: Server,
+      "Developing containerized services, optimizing application performance, and building maintainable deployment environments.",
+    icon: Container,
   },
 ];
