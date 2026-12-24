@@ -10,30 +10,36 @@ export default function ProjectCoverExpert({
     <>
 
       {project.coverImage && (
-        <div
-          className="
-            relative
-            w-full
-            aspect-video
-            rounded-lg
-            overflow-hidden
+        <div className="notebook-card p-2 mb-8">
+
+          <div className="
+            relative w-full aspect-video
+            rounded-md overflow-hidden
             bg-muted/30
-            mb-8
-          "
-        >
-          <Image
-            src={project.coverImage}
-            alt={project.title || "Project cover"}
-            fill
-            sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 60vw, 760px"
-            className="object-contain"
-            priority
-          />
+          ">
+
+            <Image
+              src={project.coverImage}
+              alt={project.title || "Project cover"}
+              fill
+              sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 60vw, 760px"
+              className="object-contain"
+              priority
+            />
+
+          </div>
+
         </div>
       )}
 
       {project.excerpt && (
-        <p className="font-kalam-hand text-lg text-muted-foreground mb-8">
+        <p className="
+          notebook-excerpt
+          notebook-excerpt-project
+          font-kalam-hand
+          text-lg md:text-xl
+          leading-relaxed mb-8
+        ">
           {project.excerpt}
         </p>
       )}

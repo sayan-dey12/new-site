@@ -11,6 +11,8 @@ import AIProjectLinksSection from "./AIProjectLinkSection";
 import AIProjectMediaSection from "./AIProjectMediaSection";
 import AIProjectContent from "./AIProjectContent";
 
+import NotebookArticleHeader from "@/components/utils/NotebookArticleHeader";
+
 type Props = {
   aiElement: AIElement;
   admin?: boolean;
@@ -33,11 +35,13 @@ export default function AIArticle({
 
       <article className="lg:col-span-3 min-w-0">
 
-        <h1 className="font-architect text-3xl md:text-4xl font-normal leading-tight mb-4 text-center">
-          {aiElement.title}
-        </h1>
-
-        <AIProjectMeta AIElement={aiElement} />
+        <NotebookArticleHeader
+          title={aiElement.title}
+          backHref="/ai-lab"
+          backLabel="Back to AI Lab"
+        >
+          <AIProjectMeta AIElement={aiElement} />
+        </NotebookArticleHeader>
 
         {admin && (
           <AIProjectAdminSection

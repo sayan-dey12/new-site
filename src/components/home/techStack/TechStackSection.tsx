@@ -1,36 +1,44 @@
-//import BorderModern from "@/components/utils/BorderModern";
 import SectionHeader from "../SectionHeader";
 import StackGroup from "./StackGroup";
 import { techStack } from "./stackData";
+import { cn } from "@/lib/utils";
 
-export default function TechStackSection() {
+interface Props {
+  title?: string;
+  embedded?: boolean;
+}
+
+export default function TechStackSection({
+  title = "Tech Stack",
+  embedded = false,
+}: Props) {
   return (
-    <section className="pb-2">
+    <section className="pb-6">
 
-      <div className="max-w-6xl mx-auto px-5">
+      <div
+        className={cn(
+          !embedded && "max-w-6xl mx-auto px-5"
+        )}
+      >
 
-          <SectionHeader
-            title="Tech Stack"
-            subtitle=" Technologies and tools I use to design , build and scale modern applications."
-            />
+        <SectionHeader
+          title={title}
+          subtitle="Technologies and tools I use to design, build and scale modern applications."
+          variant="underline"
+        />
 
-        <div className="
-          grid
-          gap-10
-          md:grid-cols-2
-        ">
+        <div className="grid gap-6 md:grid-cols-2">
+
           {techStack.map((stack) => (
             <StackGroup
               key={stack.category}
               {...stack}
             />
           ))}
+
         </div>
 
       </div>
-
-          <br /><br />
-      {/* <BorderModern/> */}
 
     </section>
   );

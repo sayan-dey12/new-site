@@ -1,16 +1,37 @@
+import NotebookSectionHeading, {
+  type HeadingVariant,
+} from "@/components/utils/NotebookSectionHeading";
 
 interface Props {
-    title : string , 
-    subtitle: string
+  title: string;
+  subtitle: string;
+  variant?: HeadingVariant;
 }
 
-export default function SectionHeader({title , subtitle} : Props){
-    return(
-        <div className="mt-6">
-            <h2 className="text-xl sm:text-2xl font-architect font-semibold text-foreground">{title}</h2>
-            {subtitle && <p className="mt-1 mb-4 text-lg font-handwriting text-primary-foreground max-w-2xl">
-                    {subtitle}
-                </p>}
-        </div>
-    )
+export default function SectionHeader({
+  title,
+  subtitle,
+  variant = "underline",
+}: Props) {
+  return (
+    <div className="mt-6 mb-6">
+
+      <NotebookSectionHeading
+        title={title}
+        variant={variant}
+      />
+
+      {subtitle && (
+        <p className="
+          font-handwriting
+          mt-3 text-xl
+          text-muted-foreground
+          max-w-2xl
+        ">
+          {subtitle}
+        </p>
+      )}
+
+    </div>
+  );
 }

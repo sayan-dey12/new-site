@@ -8,30 +8,33 @@ export const metadata = {
 
 export default function ConnectPage() {
   return (
-    <section className="min-h-[80vh] flex items-center justify-center px-5 py-16">
-      
+    <main className="
+      min-h-[80vh]
+      flex items-center justify-center
+      px-5 py-16
+    ">
+
       <div className="max-w-3xl w-full text-center space-y-10">
 
-        {/* 🔥 Heading */}
-        <div className="space-y-4">
-          <h1 className="font-architect text-3xl sm:text-4xl font-bold tracking-tight">
+        <h1 className="font-architect text-3xl sm:text-4xl text-foreground">
+
+          <span className="sketch-underline">
             Stay in Touch
-          </h1>
+          </span>
 
-          <p className="font-patrick-hand text-muted-foreground text-lg max-w-xl mx-auto">
-            Drop your email and I’ll get back to yo          </p>
-        </div>
+        </h1>
 
-        {/* 💬 Contact Card */}
         <ContactCard />
 
-        {/* 🔒 Trust Line */}
-        <p className="text-lg font-patrick-hand text-muted-foreground">
+        <p className="
+          font-handwriting
+          text-xl text-muted-foreground
+        ">
           No spam. Just meaningful conversations.
         </p>
 
       </div>
 
-    </section>
+    </main>
   );
 }

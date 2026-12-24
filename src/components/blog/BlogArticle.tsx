@@ -8,6 +8,8 @@ import BlogTags from "@/components/blog/BlogTags";
 import AuthorSidebar from "@/components/blog/AuthorSidebar";
 import BlogAdminSection from "@/components/blog/BlogAdminSection";
 
+import NotebookArticleHeader from "@/components/utils/NotebookArticleHeader";
+
 type Props = {
   blog: BlogType;
   admin?: boolean;
@@ -30,11 +32,14 @@ export default function BlogArticle({
 
       <article className="lg:col-span-3 min-w-0">
 
-        <h1 className="font-architect text-3xl md:text-4xl font-normal leading-tight mb-4 text-center">
-          {blog.title}
-        </h1>
+        <NotebookArticleHeader
+          title={blog.title}
+          backHref="/blogs"
+          backLabel="Back to Blogs"
+        >
+          <BlogMeta blog={blog} />
+        </NotebookArticleHeader>
 
-        <BlogMeta blog={blog} />
 
         {admin && (
           <BlogAdminSection

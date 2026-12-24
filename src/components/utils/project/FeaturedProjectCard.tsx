@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
 import { Github, ExternalLink } from "lucide-react"
+import NotebookStatus from "@/components/utils/NotebookStatus";
 
 // type FeaturedProjectCardProps = {
 //   project: Project
@@ -30,14 +31,7 @@ export default function FeaturedProjectCard({
 }: FeaturedProjectCardProps) {
   return (
     <Card
-      className="
-      overflow-hidden
-      transition
-      duration-300
-      hover:shadow-xl
-      bg-card
-      px-3
-    "
+      className="notebook-card notebook-card-hover group h-full overflow-hidden cursor-pointer"
     >
       <div className="grid md:grid-cols-2">
 
@@ -68,13 +62,15 @@ export default function FeaturedProjectCard({
 
               <div className="flex gap-2 mb-3 flex-wrap">
 
-                <Badge variant="secondary" className="font-sans">
-                  {project.category}
-                </Badge>
+                <div className="flex items-center flex-wrap gap-3">
 
-                <Badge variant="outline" className="font-sans">
-                  {project.status}
-                </Badge>
+                  <Badge variant="secondary" className="font-mono">
+                    {project.category}
+                  </Badge>
+
+                  <NotebookStatus status={project.status} />
+
+                </div>
 
               </div>
 
@@ -95,7 +91,7 @@ export default function FeaturedProjectCard({
             {/* Highlight */}
 
             {project.highlight && (
-              <p className="text-md font-patrick-handtext-muted-foreground mt-4">
+              <p className="text-md font-patrick-hand text-muted-foreground mt-4">
                 ⭐ {project.highlight}
               </p>
             )}

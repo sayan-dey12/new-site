@@ -130,7 +130,8 @@ export default function ShowMoreProjects({
 
         {hasMore && (
           <Button
-            className="font-mono bg-card shadow-md border border-border"
+            variant="outline"
+            className="notebook-button"
             onClick={handleShowMore}
             disabled={loading}
           >
@@ -140,7 +141,8 @@ export default function ShowMoreProjects({
 
         {visibleCount > initialPage.projects.length && (
           <Button
-            className="font-mono bg-card shadow-md border border-border"
+            variant="outline"
+            className="notebook-button"
             onClick={handleShowLess}
             disabled={loading}
           >

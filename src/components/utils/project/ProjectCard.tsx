@@ -3,6 +3,8 @@ import Link from "next/link"
 
 import type { ProjectListItem } from "@/types/project";
 
+import NotebookStatus from "@/components/utils/NotebookStatus";
+
 import {
   Card,
   CardHeader,
@@ -29,15 +31,7 @@ type ProjectCardProps = {
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card
-      className="
-      group
-      overflow-hidden
-      transition
-      duration-300
-      hover:shadow-lg
-      hover:-translate-y-1
-      px-1.5
-    "
+      className="notebook-card notebook-card-hover group h-full overflow-hidden cursor-pointer"
     >
 
       {/* Image (clickable) */}
@@ -65,15 +59,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       <CardHeader>
 
-        <div className="flex gap-2 flex-wrap mb-2">
+        <div className="flex items-center flex-wrap gap-3">
 
           <Badge variant="secondary" className="font-mono">
             {project.category}
           </Badge>
 
-          <Badge variant="outline" className="font-mono">
-            {project.status}
-          </Badge>
+          <NotebookStatus status={project.status} />
 
         </div>
 

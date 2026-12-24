@@ -1,5 +1,15 @@
 import { Project } from "@/types/project"
 
+import NotebookStatus from "@/components/utils/NotebookStatus";
+
+import {
+  NotebookCategory,
+  NotebookTags,
+} from "@/components/utils/NotebookMetadata";
+
+import { CalendarDays } from "lucide-react";
+
+
 function formatDate(date: Date | string) {
   const d = new Date(date)
 
@@ -16,46 +26,48 @@ function formatDate(date: Date | string) {
   return `${day}${suffix} ${month}, ${year}`
 }
 
-export default function ProjectMeta({ project }: { project: Project }) {
-
+export default function ProjectMeta({
+  project,
+}: {
+  project: Project;
+}) {
   return (
-    <div className="flex items-center justify-center flex-wrap gap-3 text-md text-muted-foreground mb-8">
+    <div className="space-y-4 mb-8">
 
-      {project.createdAt && (
-        <>
-          <span className="font-mono">{formatDate(project.createdAt)}</span>
-        </>
-      )}
+      {/* Category and Status */}
 
-      {project.category && (
-        <>
-          <span>•</span>
-          <span className="font-handwriting px-2 py-0.5 bg-card border border-border rounded text-md">
-            {project.category}
-          </span>
-        </>
-      )}
-       {project.status && (
-        <>
-          {/* <span>•</span> */}
-          <span className="font-mono px-2 py-0.5 bg-card border border-border rounded text-md">
-            {project.status}
-          </span>
-        </>
-      )}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-3">
 
-        {project.tags?.map(tag => (
-          <span
-            key={tag}
-            className="font-mono px-3 py-1 border border-border bg-card rounded-full text-md"
-          >
-            #{tag}
-          </span>
-        ))}
+        {project.category && (
+          <NotebookCategory category={project.category} />
+        )}
+
+        {project.status && (
+          <NotebookStatus status={project.status} />
+        )}
 
       </div>
 
+      {/* Creation Date */}
+
+      {project.createdAt && (
+        <div className="flex items-center justify-center gap-2 font-mono text-sm text-muted-foreground">
+
+          <CalendarDays
+            size={15}
+            className="text-ink"
+            aria-hidden="true"
+          />
+
+          {formatDate(project.createdAt)}
+
+        </div>
+      )}
+
+      {/* Project Tags */}
+
+      <NotebookTags tags={project.tags} />
+
     </div>
-  )
+  );
 }

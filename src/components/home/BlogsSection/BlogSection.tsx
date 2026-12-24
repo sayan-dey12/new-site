@@ -29,6 +29,7 @@ export default async function BlogSection() {
         <SectionHeader
           title="Latest Blogs"
           subtitle="Fresh posts about full-stack development, AI/ML experiments, and what I’m learning."
+          variant="yellow"
         />
 
         {/* 📱 Mobile Carousel */}

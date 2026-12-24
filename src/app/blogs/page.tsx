@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: "Blogs | Sayan Builds",
     description:
       "Read blogs on full-stack development, system design, AI, and backend engineering.",
-    url: `${baseUrl}/blog`,
+    url: `${baseUrl}/blogs`,
     siteName: "Sayan Builds",
     images: [
       {
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: `${baseUrl}/blog`,
+    canonical: `${baseUrl}/blogs`,
   },
 }
 
@@ -105,20 +105,18 @@ export default async function BlogsPage() {
           {/* Search */}
           <div className="mt-8">
             <input
-              type="text"
+              type="search"
+              aria-label="Search articles"
               placeholder="Search articles..."
               className="
+                notebook-input
                 w-full
                 max-w-md
                 px-4
                 py-3
-                rounded-xl
-                bg-card
-                border
-                border-border shadow-sm backdrop-blur-sm
                 outline-none
-                focus:ring-2
-                focus:ring-accent
+                focus-visible:ring-2
+                focus-visible:ring-ring
               "
             />
           </div>
@@ -152,7 +150,7 @@ export default async function BlogsPage() {
             description:
               "A collection of blogs on full-stack development, AI, and system design.",
 
-            url: `${baseUrl}/blog`,
+            url: `${baseUrl}/blogs`,
 
             inLanguage: "en",
 

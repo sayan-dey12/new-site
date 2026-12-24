@@ -34,9 +34,9 @@ export default function FeaturedCarousel({
       >
         <CarouselContent>{children}</CarouselContent>
 
-        <CarouselPrevious className="left-2 bg-white dark:bg-black border border-border" />
+        <CarouselPrevious className="left-2 bg-card text-card-foreground border-pencil" />
 
-        <CarouselNext className="right-2 bg-white dark:bg-black border border-border" />
+        <CarouselNext className="right-2 bg-card text-card-foreground border-pencil" />
       </Carousel>
     </div>
   );

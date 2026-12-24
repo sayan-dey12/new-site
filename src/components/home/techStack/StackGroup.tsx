@@ -5,30 +5,32 @@ interface Props {
 
 export default function StackGroup({ category, items }: Props) {
   return (
-    <div className="space-y-4">
+    <div className="notebook-card p-5 space-y-4">
 
-      <h3 className="font-semibold font-architect text-lg">
+      <h3 className="font-architect text-xl text-foreground">
         {category}
       </h3>
 
-      <div className="flex flex-wrap gap-2 font-mono font-bold">
+      <div className="flex flex-wrap gap-2 font-mono">
+
         {items.map((tech) => (
           <span
             key={tech}
             className="
               px-3 py-1
               text-sm
-              rounded-full
+              pencil-badge
               bg-muted
               text-muted-foreground
-              border border-border
-              transition-all duration-200
-              hover:bg-accent hover:text-accent-foreground hover:scale-105
+              hover:bg-accent
+              hover:text-accent-foreground
+              transition-colors duration-200
             "
           >
             {tech}
           </span>
         ))}
+
       </div>
 
     </div>

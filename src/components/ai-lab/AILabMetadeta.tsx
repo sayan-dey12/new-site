@@ -89,7 +89,7 @@ export default function AILabMetadata(
                 }}
                 />
 
-                <button onClick={addTech} className="px-3 py-2 bg-purple-600 text-white rounded">
+                <button onClick={addTech} className="px-3 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded">
                 Add
                 </button>
             </div>

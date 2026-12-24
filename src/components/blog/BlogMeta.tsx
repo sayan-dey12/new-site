@@ -2,6 +2,13 @@ import { BlogType } from "@/types/blog"
 // import Image from "next/image"
 import ProtectedMetaAvatar from "./ProtectedMetaAvatar"
 
+import {
+  NotebookCategory,
+} from "@/components/utils/NotebookMetadata";
+
+import { CalendarDays, Clock } from "lucide-react";
+
+
 function formatDate(date: Date | string) {
   const d = new Date(date)
 
@@ -18,44 +25,65 @@ function formatDate(date: Date | string) {
   return `${day}${suffix} ${month}, ${year}`
 }
 
-export default function BlogMeta({ blog }: { blog: BlogType }) {
-
+export default function BlogMeta({
+  blog,
+}: {
+  blog: BlogType;
+}) {
   return (
-    <div className="flex items-center justify-center flex-wrap gap-3 text-md text-muted-foreground mb-8">
+    <div className="space-y-4 mb-8">
 
-      {blog.authorName && (
-        <>
-          <ProtectedMetaAvatar name={blog.authorName}/>
-
-          <span className="font-medium font-architect text-foreground">
-            {blog.authorName}
-          </span>
-        </>
-      )}
-
-      {blog.readingTime && (
-        <>
-          <span>•</span>
-          <span className="font-mono">{blog.readingTime}</span>
-        </>
-      )}
-
-      {blog.createdAt && (
-        <>
-          <span>•</span>
-          <span className="font-mono">{formatDate(blog.createdAt)}</span>
-        </>
-      )}
+      {/* Category */}
 
       {blog.catagory && (
-        <>
-          {/* <span>•</span> */}
-          <span className="font-handwriting px-2 py-0.5 bg-card border border-border rounded text-md">
-            {blog.catagory}
-          </span>
-        </>
+        <div className="flex justify-center">
+          <NotebookCategory category={blog.catagory} />
+        </div>
       )}
 
+      {/* Author and Article Metadata */}
+
+      <div className="flex items-center justify-center flex-wrap gap-x-5 gap-y-3">
+
+        {blog.authorName && (
+          <div className="flex items-center gap-2">
+
+            <ProtectedMetaAvatar
+              name={blog.authorName}
+            />
+
+            <span className="font-architect text-foreground">
+              {blog.authorName}
+            </span>
+
+          </div>
+        )}
+
+        {blog.readingTime && (
+          <span className="inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground">
+
+            <Clock size={15} className="text-ink" />
+
+            {blog.readingTime}
+
+          </span>
+        )}
+
+        {blog.createdAt && (
+          <span className="inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground">
+
+            <CalendarDays
+              size={15}
+              className="text-ink"
+            />
+
+            {formatDate(blog.createdAt)}
+
+          </span>
+        )}
+
+      </div>
+
     </div>
-  )
+  );
 }

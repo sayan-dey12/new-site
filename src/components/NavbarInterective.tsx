@@ -21,7 +21,31 @@ export default function NavbarInteractive() {
 
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const isActive = (path: string) => pathname === path;
+  
+  const isActive = (path: string) => {
+    if (path === "/") {
+      return pathname === "/";
+    }
+
+    if (path === "/projects") {
+      return (
+        pathname === "/projects" ||
+        pathname.startsWith("/project/")
+      );
+    }
+
+    if (path === "/blogs") {
+      return (
+        pathname === "/blogs" ||
+        pathname.startsWith("/blog/")
+      );
+    }
+
+  return (
+    pathname === path ||
+    pathname.startsWith(`${path}/`)
+  );
+};
 
   return (
     <>
@@ -34,8 +58,8 @@ export default function NavbarInteractive() {
             aria-current={isActive(link.href) ? "page" : undefined}
             className={
               isActive(link.href)
-                ? "text-accent font-semibold font-handwriting"
-                : "text-foreground font-architect"
+                ? "text-ink sketch-underline font-handwriting"
+                : "font-architect text-foreground hover:text-ink transition-colors"
             }
           >
             {link.label}
@@ -98,8 +122,8 @@ export default function NavbarInteractive() {
                 onClick={() => setMenuOpen(false)}
                 className={
                   isActive(link.href)
-                    ? "block text-sm font-medium font-handwriting text-accent"
-                    : "block text-sm font-medium font-architect hover:text-accent transition-colors"
+                    ? "block font-handwriting text-ink text-lg"
+                    : "block font-architect text-foreground text-lg hover:text-ink"
                 }
               >
                 {link.label}

@@ -150,7 +150,7 @@ export function ProjectEditor({ initialData }: Props){
         <button
             disabled={loading}
             onClick={handleSubmit}
-            className="px-6 py-3 rounded-xl bg-purple-600 text-white"
+            className="px-6 py-3 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90"
         >
             {loading ? "Uploading..." : "Upload Project"}
         </button>

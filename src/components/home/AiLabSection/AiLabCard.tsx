@@ -40,7 +40,7 @@ export default function AiLabCard({
           opacity-0
           group-hover:opacity-100
           transition
-          bg-accent/10
+          bg-ink/10
         "
       />
 
@@ -59,7 +59,7 @@ export default function AiLabCard({
         </span>
 
         {/* Icon */}
-        <Icon className="w-7 h-7 text-accent mt-3" />
+        <Icon className="w-7 h-7 text-ink mt-3" />
 
         <CardTitle>{title}</CardTitle>
 

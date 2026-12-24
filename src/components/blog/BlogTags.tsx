@@ -1,6 +1,7 @@
 import type { BlogType } from "@/types/blog";
 
 import BlogViews from "./BlogViews";
+import { NotebookTags } from "@/components/utils/NotebookMetadata";
 
 type Props = {
   blog: BlogType;
@@ -11,28 +12,15 @@ export default function BlogTags({
   blog,
   trackViews = true,
 }: Props) {
-
   return (
-    <div className="flex items-center justify-between mt-12 gap-4">
+    <div className="
+      flex flex-wrap items-center
+      justify-between
+      gap-4 mt-12 pt-5
+      border-t border-pencil
+    ">
 
-      {/* Tags */}
-
-      <div className="flex flex-wrap gap-2">
-
-        {blog.tags?.map((tag) => (
-
-          <span
-            key={tag}
-            className="font-mono px-3 py-1 border border-border bg-card rounded-full text-md"
-          >
-            #{tag}
-          </span>
-
-        ))}
-
-      </div>
-
-      {/* Views */}
+      <NotebookTags tags={blog.tags} />
 
       <BlogViews
         key={blog.slug}

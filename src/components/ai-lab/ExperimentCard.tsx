@@ -14,13 +14,16 @@ import {
 import { Github, ExternalLink } from "lucide-react"
 import type { AIListItem } from "@/types/ai-lab"
 
+import NotebookStatus from "@/components/utils/NotebookStatus";
+import { NotebookCategory } from "@/components/utils/NotebookMetadata";
+
 export default function ExperimentCard({
   aiElement,
 }: {
   aiElement: AIListItem
 }) {
   return (
-    <Card className="group bg-card border border-border shadow-sm backdrop-blur-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+    <Card className="notebook-card notebook-card-hover group h-full overflow-hidden cursor-pointer">
 
       {/* Image clickable */}
 
@@ -55,15 +58,24 @@ export default function ExperimentCard({
             {aiElement.title}
           </Link>
 
-          <Badge variant="secondary" className="font-mono bg-primary">
-            {aiElement.category}
-          </Badge>
 
         </CardTitle>
 
       </CardHeader>
 
       <CardContent className="space-y-4">
+
+        <div className="flex items-center flex-wrap gap-2">
+
+          <NotebookCategory
+            category={aiElement.category}
+          />
+
+          <NotebookStatus
+            status={aiElement.status}
+          />
+
+        </div>
 
         <p className="font-patrick-hand text-sm text-muted-foreground">
           {aiElement.excerpt}

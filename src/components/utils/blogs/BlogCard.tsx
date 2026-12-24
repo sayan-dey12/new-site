@@ -19,12 +19,7 @@ export default function BlogCard({
       className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       <Card
-        className="
-          h-full overflow-hidden
-          bg-card
-          transition-all duration-300
-          hover:-translate-y-1 hover:shadow-lg
-        "
+        className="notebook-card notebook-card-hover group h-full overflow-hidden cursor-pointer"
       >
         {/* Image */}
         <div className="relative aspect-3/2 w-full overflow-hidden bg-muted">

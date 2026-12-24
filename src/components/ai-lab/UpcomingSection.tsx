@@ -1,69 +1,80 @@
-import { Badge } from "@/components/ui/badge"
-import { Lightbulb } from "lucide-react"
-import type { AIIdeaItem } from "@/types/ai-lab"
-import Link from "next/link"
-
+import Link from "next/link";
+import { Lightbulb, ArrowUpRight } from "lucide-react";
+import type { AIIdeaItem } from "@/types/ai-lab";
 
 export default function UpcomingSection({
   aiElement,
 }: {
-  aiElement: AIIdeaItem[]
+  aiElement: AIIdeaItem[];
 }) {
-
-
   return (
-    <section className="space-y-12">
+    <section className="space-y-10">
+
+      {/* Section Heading */}
 
       <div className="text-center space-y-3">
 
-        <h2 className="font-architect text-3xl font-semibold">
-          Upcoming Experiments
+        <h2 className="font-architect text-3xl">
+          <span className="sketch-underline">
+            Upcoming Experiments
+          </span>
         </h2>
 
         <p className="font-handwriting text-xl text-muted-foreground max-w-xl mx-auto">
-          Future explorations planned for the AI Lab. These ideas
-          push the boundaries of intelligent systems and automation.
+          Ideas in my notebook that I want to explore next.
         </p>
 
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6 ">
-        
+      {/* Sticky Notes */}
 
-        {aiElement.map((idea) => (
-          <Link key={idea.slug} href={`/ai-lab/${idea.slug}`} className="block">
-          <div
-            key={idea.title}
-            className="rounded-xl border border-border bg-card shadow-md p-6 space-y-4 hover:shadow-lg transition hover:-translate-y-1"
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 pt-6 pb-6">
+
+        {aiElement.map((idea, index) => (
+
+          <Link
+            key={idea.slug}
+            href={`/ai-lab/${idea.slug}`}
+            className="block h-full focus-visible:outline-2 focus-visible:outline-ring"
           >
-            
 
-            <div className="flex items-center justify-between">
+            <div
+              className={`sticky-note bg-note text-note-foreground h-full flex flex-col gap-4 ${
+                index % 2 === 1 ? "sticky-note-alt" : ""
+              }`}
+            >
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 font-handwriting text-xl">
+
                 <Lightbulb size={18} />
-                <h3 className="font-semibold">
-                  {idea.title}
-                </h3>
+
+                An idea...
+
               </div>
 
-              <Badge variant="secondary">
-                Idea
-              </Badge>
+              <h3 className="font-architect text-2xl text-left">
+                {idea.title}
+              </h3>
+
+              <p className="font-patrick-hand text-lg leading-relaxed text-left">
+                {idea.excerpt}
+              </p>
+
+              <div className="mt-auto pt-3 flex items-center gap-2 font-kalam-hand text-sm">
+
+                Explore this idea
+                <ArrowUpRight size={15} />
+
+              </div>
 
             </div>
 
-            <p className="text-sm text-muted-foreground">
-              {idea.excerpt}
-            </p>
-
-          </div>
           </Link>
+
         ))}
-        
 
       </div>
 
     </section>
-  )
+  );
 }
