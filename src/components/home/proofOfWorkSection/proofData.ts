@@ -1,10 +1,8 @@
 import {
   Code2,
   Brain,
-  Server,
+  Network,
   FlaskConical,
-  Activity,
-  Container,
 } from "lucide-react";
 
 export const proofItems = [
@@ -23,25 +21,13 @@ export const proofItems = [
   {
     title: "Backend & System Design",
     description:
-      "Designing modular APIs, asynchronous workflows, distributed services, and scalable backend architectures.",
-    icon: Server,
+      "Designing modular backend services, distributed systems, real-time applications, and scalable infrastructure.",
+    icon: Network,
   },
   {
     title: "Applied AI Research",
     description:
-      "Exploring neural language models, retrieval architectures, multi-agent intelligence, and evidence-grounded AI systems.",
+      "Exploring neural language models, multi-agent architectures, evidence-grounded reasoning, and AI from first principles.",
     icon: FlaskConical,
-  },
-  {
-    title: "Real-Time & Distributed Systems",
-    description:
-      "Working with WebSockets, event-driven architectures, Pub/Sub messaging, reverse proxies, and load balancing.",
-    icon: Activity,
-  },
-  {
-    title: "Infrastructure & Performance",
-    description:
-      "Developing containerized services, optimizing application performance, and building maintainable deployment environments.",
-    icon: Container,
   },
 ];
