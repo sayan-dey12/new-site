@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: "Blogs | Sayan Builds",
     description:
       "Read blogs on full-stack development, system design, AI, and backend engineering.",
-    url: `${baseUrl}/blog`,
+    url: `${baseUrl}/blogs`,
     siteName: "Sayan Builds",
     images: [
       {
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: `${baseUrl}/blog`,
+    canonical: `${baseUrl}/blogs`,
   },
 }
 
@@ -150,7 +150,7 @@ export default async function BlogsPage() {
             description:
               "A collection of blogs on full-stack development, AI, and system design.",
 
-            url: `${baseUrl}/blog`,
+            url: `${baseUrl}/blogs`,
 
             inLanguage: "en",
 

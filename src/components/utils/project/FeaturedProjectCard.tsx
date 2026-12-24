@@ -91,7 +91,7 @@ export default function FeaturedProjectCard({
             {/* Highlight */}
 
             {project.highlight && (
-              <p className="text-md font-patrick-handtext-muted-foreground mt-4">
+              <p className="text-md font-patrick-hand text-muted-foreground mt-4">
                 ⭐ {project.highlight}
               </p>
             )}

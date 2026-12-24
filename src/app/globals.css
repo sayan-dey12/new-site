@@ -432,7 +432,6 @@ html {
 
 .sticky-note {
   position: relative;
-  display: block;
 
   padding: 2rem;
   min-height: 220px;
