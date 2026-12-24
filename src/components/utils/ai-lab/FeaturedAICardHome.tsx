@@ -36,7 +36,7 @@ export default function FeaturedAIProjectCard({
 
         <Link
           href={`/ai-lab/${aiElement.slug}`}
-          className="relative w-full aspect-video md:aspect-auto md:h-full block"
+          className="object-cover rounded-2xl"
         >
           <Image
             src={aiElement.coverImage || "/fallback.png"}

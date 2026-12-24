@@ -39,7 +39,7 @@ export default function FeaturedProjectCard({
 
         <Link
           href={`/project/${project.slug}`}
-          className="relative w-full aspect-video md:aspect-auto md:h-full block"
+          className="object-cover rounded-2xl"
         >
           <Image
             src={project.coverImage || "/fallback.png"}
