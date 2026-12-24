@@ -656,3 +656,29 @@ html {
     right: 12px;
   }
 }
+
+/* ================= ARTICLE EXCERPTS ================= */
+
+.notebook-excerpt {
+  --excerpt-ink: var(--ink);
+
+  background-color: var(--card);
+  color: var(--muted-foreground);
+
+  border-inline-start: 3px solid var(--excerpt-ink);
+  border-radius: 2px 6px 4px 3px;
+
+  padding: 1rem 1.25rem;
+}
+
+.notebook-excerpt-project {
+  --excerpt-ink: var(--ink);
+}
+
+.notebook-excerpt-ai {
+  --excerpt-ink: var(--ink-green);
+}
+
+.notebook-excerpt-blog {
+  --excerpt-ink: var(--ink-gold);
+}
