@@ -1,32 +1,38 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/dbConfig/dbConfig";
-import Contact from "@/models/contact";
+
 import { isAdmin } from "@/lib/auth";
+import { getAdminContacts } from "@/lib/contacts";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function GET() {
+
   try {
+
     if (!(await isAdmin())) {
+
       return NextResponse.json(
         {
           success: false,
           error: "Unauthorized",
         },
-        { status: 401 }
+        {
+          status: 401,
+          headers: {
+            "Cache-Control": "private, no-store",
+          },
+        }
       );
+
     }
 
-    await connectDB();
-
-    const contacts = await Contact.find()
-      .sort({ createdAt: -1 })
-      .lean();
+    const contacts = await getAdminContacts();
 
     return NextResponse.json(
       {
         success: true,
+        count: contacts.length,
         data: contacts,
       },
       {
@@ -35,15 +41,23 @@ export async function GET() {
         },
       }
     );
+
   } catch (error) {
-    console.error(error);
+
+    console.error("Failed to fetch contacts:", error);
 
     return NextResponse.json(
       {
         success: false,
         message: "Failed to fetch contacts",
       },
-      { status: 500 }
+      {
+        status: 500,
+        headers: {
+          "Cache-Control": "private, no-store",
+        },
+      }
     );
+
   }
 }
