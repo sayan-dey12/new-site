@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default function TechStackSection({
-  title = "Tech Stack",
+  title = "Engineering Toolkit",
   embedded = false,
 }: Props) {
   return (
@@ -23,7 +23,7 @@ export default function TechStackSection({
 
         <SectionHeader
           title={title}
-          subtitle="Technologies and tools I use to design, build and scale modern applications."
+          subtitle="The languages, frameworks, infrastructure, and engineering practices behind the systems I build."
           variant="underline"
         />
 
