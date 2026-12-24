@@ -19,7 +19,7 @@ const journey = [
     color: "text-ink bg-ink/10",
   },
   {
-    period: "2025",
+    period: "2024-2025",
     title: "Full-Stack Engineering",
     description:
       "Built complete web applications while learning authentication, APIs, database design, frontend architecture, and deployment.",

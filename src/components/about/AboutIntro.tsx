@@ -61,7 +61,7 @@ export default function AboutIntro() {
             Open to Work
           </span>
 
-          <p className="font-mono text-xs text-muted-foreground">
+          <p className="font-mono text-xs mt-2 text-muted-foreground">
             B.Tech CSE • 2027
           </p>
 
@@ -94,8 +94,7 @@ export default function AboutIntro() {
               Sayan Dey
             </span>
             , a final-year B.Tech student in Computer Science
-            and Engineering at MCKV Institute of Engineering,
-            graduating in 2027.
+            and Engineering, graduating in 2027.
           </p>
 
           <p>
