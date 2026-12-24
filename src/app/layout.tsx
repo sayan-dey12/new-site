@@ -13,6 +13,8 @@ import Footer from "@/components/footer";
 import ToastProvider from "@/components/toast-provider";
 import GridBackgroundDemo from "@/components/grid-background-demo";
 
+import { siteIdentity } from "@/lib/siteIdentity";
+
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
 //   subsets: ["latin"],
@@ -70,21 +72,13 @@ export const metadata = {
   metadataBase: new URL(baseUrl),
 
   title: {
-    default: "Sayan Builds | Full Stack Developer & AI Engineer",
+    default: siteIdentity.title,
     template: "%s | Sayan Builds",
   },
 
-  description:
-    "Sayan Builds — portfolio of Sayan Dey, showcasing full-stack development, AI tools, backend systems, and scalable projects.",
+  description: siteIdentity.description,
 
-  keywords: [
-    "Sayan Dey",
-    "Full Stack Developer",
-    "Next.js Developer",
-    "AI Engineer",
-    "Backend Developer",
-    "Developer Portfolio",
-  ],
+  keywords: siteIdentity.keywords,
 
   authors: [{ name: "Sayan Dey" }],
   creator: "Sayan Dey",
@@ -101,9 +95,8 @@ export const metadata = {
   },
 
   openGraph: {
-    title: "Sayan Builds | Full Stack Developer & AI Engineer",
-    description:
-      "Portfolio of Sayan Dey — full-stack developer building AI tools, backend systems, and scalable applications.",
+    title: siteIdentity.title,
+    description: siteIdentity.description,
     url: baseUrl,
     siteName: "Sayan Builds",
     images: [
@@ -119,9 +112,8 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Sayan Builds",
-    description:
-      "Full-stack developer portfolio with AI tools, blogs, and projects.",
+    title: siteIdentity.title,
+    description: siteIdentity.description,
     images: [`${baseUrl}/default.jpg`],
   },
 }

@@ -13,11 +13,13 @@ import CareerGoals from "@/components/about/CareerGoals";
 import TechStackSection from "@/components/home/techStack/TechStackSection";
 import ContactCard from "@/components/home/CTA/ContactCard";
 
+import { siteIdentity } from "@/lib/siteIdentity";
+
 const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
 const pageTitle =
-  "About Sayan Dey — Software & AI Engineering";
+  `About ${siteIdentity.name} — ${siteIdentity.professionalTitle}`;
 
 const pageDescription =
   "Explore Sayan Dey's engineering journey, professional internship experience, applied AI research, and work in full-stack development, backend engineering, and scalable system design.";
@@ -29,24 +31,7 @@ export const metadata: Metadata = {
 
   description: pageDescription,
 
-  keywords: [
-    "Sayan Dey",
-    "Sayan Builds",
-    "Software Engineer",
-    "Full Stack Engineer",
-    "AI Engineer",
-    "Backend Engineer",
-    "System Design",
-    "Distributed Systems",
-    "Agentic AI",
-    "RAG Systems",
-    "Applied AI Research",
-    "Python",
-    "FastAPI",
-    "TypeScript",
-    "Next.js",
-    "Computer Science Engineering Student",
-  ],
+  keywords: siteIdentity.keywords,
 
   authors: [{ name: "Sayan Dey" }],
 

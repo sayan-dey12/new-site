@@ -13,6 +13,8 @@ import {
 } from "@/lib/blogs";
 import ShowMoreBlogs from "@/components/utils/blogs/ShowMoreBlogs";
 
+import { siteIdentity } from "@/lib/siteIdentity";
+
 // export const dynamic = "force-dynamic";
 
 
@@ -23,19 +25,12 @@ const baseUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
 
-  title: "Blogs | Sayan Builds",
+  title: `Blogs | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
 
   description:
-    "Read blogs on full-stack development, system design, AI, and backend engineering by Sayan.",
+    "Technical articles and engineering notes on software development, artificial intelligence, backend architecture, and system design by Sayan Dey.",
 
-  keywords: [
-    "developer blogs",
-    "full stack blogs",
-    "system design blogs",
-    "AI blogs",
-    "backend engineering",
-    "Next.js blogs",
-  ],
+  keywords: siteIdentity.keywords,
 
   authors: [{ name: "Sayan Dey" }],
 
@@ -45,9 +40,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Blogs | Sayan Builds",
+    title: `Blogs | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
     description:
-      "Read blogs on full-stack development, system design, AI, and backend engineering.",
+      "Technical articles and engineering notes on software development, artificial intelligence, backend architecture, and system design by Sayan Dey.",
     url: `${baseUrl}/blogs`,
     siteName: "Sayan Builds",
     images: [
@@ -62,9 +57,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Blogs | Sayan Builds",
+    title: `Blogs | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
     description:
-      "Read blogs on full-stack development, system design, AI, and backend engineering.",
+      "Technical articles and engineering notes on software development, artificial intelligence, backend architecture, and system design by Sayan Dey.",
     images: [`${baseUrl}/default.jpg`],
   },
 
@@ -130,9 +125,9 @@ export default async function BlogsPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
 
-            name: "Blogs - Sayan Builds",
+            name: `Blogs | ${siteIdentity.professionalTitle} | ${siteIdentity.name}`,
             description:
-              "A collection of blogs on full-stack development, AI, and system design.",
+              "Technical articles and engineering notes on software development, artificial intelligence, backend architecture, and system design by Sayan Dey.",
 
             url: `${baseUrl}/blogs`,
 
