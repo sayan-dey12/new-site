@@ -31,3 +31,14 @@ export type BlogListItem = {
   published: boolean;
   authorName?: string;
 };
+
+
+export type BlogCursor = {
+  createdAt: string;
+  id: string;
+};
+
+export type BlogListPage = {
+  blogs: BlogListItem[];
+  nextCursor: BlogCursor | null;
+};
