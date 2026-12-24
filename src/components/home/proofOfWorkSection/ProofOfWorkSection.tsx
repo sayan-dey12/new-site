@@ -14,6 +14,7 @@ export default function ProofOfWorkSection() {
         <SectionHeader
           title="Proof of Work"
           subtitle="Demonstrating practical experience in building scalable, intelligent and production-grade systems."
+          variant="underline"
         />
 
         {/* 📱 MOBILE → CAROUSEL */}

@@ -34,6 +34,7 @@ export default async function FeaturedProjectsSection() {
         <SectionHeader
           title="Featured Projects"
           subtitle="Selected projects demonstrating real-world engineering and product development."
+          variant="blue"
         />
 
         <FeaturedCarousel autoplayDelay={1500}>

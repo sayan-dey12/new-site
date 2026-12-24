@@ -728,3 +728,66 @@ html {
 .notebook-prose blockquote p:last-child {
   margin-bottom: 0;
 }
+
+
+/* ================= SECTION NOTE HEADINGS ================= */
+
+.section-note {
+  --section-paper: var(--note);
+  --section-ink: var(--note-foreground);
+  --section-tape: var(--note-tape);
+
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.25rem;
+
+  background-color: var(--section-paper);
+  color: var(--section-ink);
+
+  border: 1px solid var(--pencil);
+  border-radius: 3px 6px 4px 7px;
+
+  box-shadow: 2px 3px 0 rgb(var(--shadow-color) / 0.08);
+
+  transform: rotate(-0.5deg);
+}
+
+.section-note::before {
+  content: "";
+
+  position: absolute;
+  top: -8px;
+  left: 50%;
+
+  width: 52px;
+  height: 16px;
+
+  background-color: var(--section-tape);
+  opacity: 0.85;
+
+  transform: translateX(-50%) rotate(-4deg);
+
+  pointer-events: none;
+}
+
+.section-note-blue {
+  --section-paper: var(--note-blue);
+  --section-ink: var(--note-blue-foreground);
+  --section-tape: var(--note-blue-tape);
+}
+
+.section-note-green {
+  --section-paper: var(--note-green);
+  --section-ink: var(--note-green-foreground);
+  --section-tape: var(--note-green-tape);
+}
+
+@media (max-width: 640px) {
+  .section-note {
+    transform: none;
+    padding: 0.5rem 1rem;
+  }
+}

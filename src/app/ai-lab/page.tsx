@@ -13,6 +13,8 @@ import {
   getUpcomingIdeas,
 } from "@/lib/ai-labs";
 
+import NotebookSectionHeading from "@/components/utils/NotebookSectionHeading";
+
 export const revalidate = 300;
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
@@ -83,7 +85,7 @@ export default async function AILabPage() {
     ]);
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-6 space-y-4">
+    <main className="max-w-6xl mx-auto px-6 py-6 space-y-12">
 
       {/* HERO */}
 
@@ -107,9 +109,11 @@ export default async function AILabPage() {
         className="space-y-10 scroll-mt-20"
       >
 
-        <h2 className="font-architect text-3xl font-semibold text-center">
-          Experiments & Tools
-        </h2>
+        <NotebookSectionHeading
+          title="Experiments & Tools"
+          variant="green"
+          className="text-center"
+        />
 
         <ShowMoreAIElements
           initialPage={experiments}
@@ -122,9 +126,11 @@ export default async function AILabPage() {
 
       <section className="space-y-10">
 
-        <h2 className="font-architect text-3xl font-semibold text-center">
-          AI Agents
-        </h2>
+        <NotebookSectionHeading
+          title="AI Agents"
+          variant="blue"
+          className="text-center"
+        />
 
         <ShowMoreAIElements
           initialPage={agents}
