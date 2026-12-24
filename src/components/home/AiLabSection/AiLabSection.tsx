@@ -31,6 +31,7 @@ const featured = await getFeaturedAIElements();
         <SectionHeader
           title="AI Lab"
           subtitle="Custom AI platforms, intelligent agents, retrieval systems, and ongoing research into how intelligent systems work."
+          variant="green"
         />
 
         <FeaturedCarousel autoplayDelay={1500}>
