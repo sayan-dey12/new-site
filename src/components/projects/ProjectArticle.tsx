@@ -11,6 +11,8 @@ import ProjectMediaSection from "./ProjectMediaSection";
 import ProjectLinksSection from "./ProjectLinkSection";
 import ProjectCoverExpert from "./ProjectCoverExcerpt";
 
+import NotebookArticleHeader from "@/components/utils/NotebookArticleHeader";
+
 type Props = {
   project: Project;
   admin?: boolean;
@@ -33,11 +35,13 @@ export default function ProjectArticle({
 
       <article className="lg:col-span-3 min-w-0">
 
-        <h1 className="font-architect text-3xl md:text-4xl font-normal leading-tight mb-4 text-center">
-          {project.title}
-        </h1>
-
-        <ProjectMeta project={project} />
+        <NotebookArticleHeader
+          title={project.title}
+          backHref="/projects"
+          backLabel="Back to Projects"
+        >
+          <ProjectMeta project={project} />
+        </NotebookArticleHeader>
 
         {admin && (
           <ProjectAdminSection
