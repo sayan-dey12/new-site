@@ -12,6 +12,9 @@ import {
 import { Bot } from "lucide-react"
 import type { AIListItem } from "@/types/ai-lab"
 
+import NotebookStatus from "@/components/utils/NotebookStatus";
+import { NotebookCategory } from "@/components/utils/NotebookMetadata";
+
 export default function AgentCard({
   aiElement,
 }: {
@@ -53,6 +56,18 @@ export default function AgentCard({
         {/* Description and Tech Stack */}
 
         <CardContent className="space-y-4">
+
+          <div className="flex items-center flex-wrap gap-2">
+
+            <NotebookCategory
+              category={aiElement.category}
+            />
+
+            <NotebookStatus
+              status={aiElement.status}
+            />
+
+          </div>
 
           <p className="font-patrick-hand text-sm text-muted-foreground">
             {aiElement.excerpt}
