@@ -119,7 +119,7 @@ export default async function ProjectsPage() {
 
           <SectionHeader
             title="Featured Projects"
-            subtitle="A selection of my most significant and impactful projects, showcasing my skills and expertise in various technologies and domains."
+            subtitle="Selected engineering work showcasing practical problem-solving, software architecture, and intelligent product development."
           />
 
         </div>
@@ -145,7 +145,7 @@ export default async function ProjectsPage() {
         <div>
           <SectionHeader
             title="All Projects"
-            subtitle="A comprehensive list of all my projects, including both featured and non-featured ones, demonstrating the breadth and depth of my work across different technologies and domains."
+            subtitle="Explore my engineering journey through full-stack applications, AI platforms, backend systems, and developer tools."
           />
 
         </div>

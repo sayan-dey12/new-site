@@ -110,7 +110,7 @@ export default async function AILabPage() {
       >
 
         <NotebookSectionHeading
-          title="Experiments & Tools"
+          title="AI Systems, Experiments & Research"
           variant="green"
           className="text-center"
         />
@@ -127,7 +127,7 @@ export default async function AILabPage() {
       <section className="space-y-10">
 
         <NotebookSectionHeading
-          title="AI Agents"
+          title="Agentic Systems"
           variant="blue"
           className="text-center"
         />
