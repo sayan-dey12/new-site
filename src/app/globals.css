@@ -682,3 +682,49 @@ html {
 .notebook-excerpt-blog {
   --excerpt-ink: var(--ink-gold);
 }
+
+/* ================= NOTEBOOK MARKDOWN ================= */
+
+.notebook-prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--ink);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--ink);
+  --tw-prose-bullets: var(--ink);
+  --tw-prose-hr: var(--pencil);
+
+  --tw-prose-quotes: var(--muted-foreground);
+  --tw-prose-quote-borders: var(--ink);
+
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+
+  --tw-prose-pre-code: #F4F4F5;
+  --tw-prose-pre-bg: #18181B;
+
+  --tw-prose-th-borders: var(--pencil);
+  --tw-prose-td-borders: var(--border);
+}
+
+.notebook-prose blockquote {
+  background-color: var(--note);
+  color: var(--note-foreground);
+
+  border-inline-start: 3px solid var(--ink-gold);
+
+  padding: 0.75rem 1rem;
+
+  border-radius: 3px 6px 4px 5px;
+
+  font-style: normal;
+}
+
+.notebook-prose blockquote p:first-child {
+  margin-top: 0;
+}
+
+.notebook-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
