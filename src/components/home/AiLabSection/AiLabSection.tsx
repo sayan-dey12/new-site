@@ -38,7 +38,7 @@ const featured = await getFeaturedAIElements();
           {featured.map((item) => (
             <CarouselItem
               key={item._id}
-              className="basis-full"
+              className="basis-full flex"
             >
               <FeaturedAIProjectCard aiElement={item} />
             </CarouselItem>

@@ -41,7 +41,7 @@ export default async function FeaturedProjectsSection() {
           {featuredProjects.map((project) => (
             <CarouselItem
               key={project._id}
-              className="basis-full"
+              className="basis-full flex"
             >
               <FeaturedProjectCard project={project} />
             </CarouselItem>
