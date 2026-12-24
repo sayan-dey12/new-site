@@ -69,9 +69,16 @@ export default function NotebookStatus({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-kalam-hand text-sm ${config.color}`}
+      className={`
+        pencil-badge
+        inline-flex items-center gap-1.5
+        px-3 py-1
+        bg-card
+        font-kalam-hand text-base
+        ${config.color}
+      `}
     >
-      <Icon size={15} aria-hidden="true" />
+      <Icon size={16} aria-hidden="true" />
       {config.label}
     </span>
   );

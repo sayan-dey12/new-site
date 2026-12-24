@@ -1,5 +1,15 @@
 import { AIElement } from "@/types/ai-lab"
 
+import NotebookStatus from "@/components/utils/NotebookStatus";
+
+import {
+  NotebookCategory,
+  NotebookTags,
+} from "@/components/utils/NotebookMetadata";
+
+import { CalendarDays } from "lucide-react";
+
+
 function formatDate(date: Date | string) {
   const d = new Date(date)
 
@@ -16,59 +26,61 @@ function formatDate(date: Date | string) {
   return `${day}${suffix} ${month}, ${year}`
 }
 
-export default function AIProjectMeta({ AIElement }: { AIElement : AIElement }) {
-
+export default function AIProjectMeta({
+  AIElement,
+}: {
+  AIElement: AIElement;
+}) {
   return (
-    <div className="flex items-center justify-center flex-wrap gap-3 text-md text-muted-foreground mb-8">
+    <div className="space-y-4 mb-8">
+
+      {/* Category and Status */}
+
+      <div className="flex items-center justify-center flex-wrap gap-3">
+
+        {AIElement.category && (
+          <NotebookCategory
+            category={AIElement.category}
+          />
+        )}
+
+        {AIElement.status && (
+          <NotebookStatus
+            status={AIElement.status}
+          />
+        )}
+
+      </div>
+
+      {/* Date */}
 
       {AIElement.createdAt && (
-        <>
-          <span className="font-mono">{formatDate(AIElement.createdAt)}</span>
-        </>
+        <div className="font-mono text-sm text-muted-foreground flex items-center justify-center gap-2">
+
+          <CalendarDays
+            size={15}
+            className="text-ink"
+            aria-hidden="true"
+          />
+
+          {formatDate(AIElement.createdAt)}
+
+        </div>
       )}
 
-      {AIElement.category && (
-        <>
-          <span>•</span>
-          <span className="font-handwriting px-2 py-0.5 bg-card border border-border rounded text-xl">
-            {AIElement.category}
-          </span>
-        </>
+      {/* Technology Stack */}
+
+      {Boolean(AIElement.tech?.length) && (
+        <NotebookTags
+          tags={AIElement.tech}
+          prefix=""
+        />
       )}
-       {AIElement.status && (
-        <>
-          {/* <span>•</span> */}
-          <span className="font-mono px-2 py-0.5 bg-card border border-border rounded text-md">
-            {AIElement.status}
-          </span>
-        </>
-      )}
-      <div className="flex flex-wrap gap-2">
 
-        {AIElement.tags?.map(tag => (
-          <span
-            key={tag}
-            className="font-mono px-3 py-1 border border-border bg-card rounded-full text-md"
-          >
-            #{tag}
-          </span>
-        ))}
+      {/* Tags */}
 
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-
-        {AIElement.tech?.map(t => (
-          <span
-            key={t}
-            className="font-handwriting px-3 py-1 border border-border bg-card rounded-full text-md"
-          >
-            {t}
-          </span>
-        ))}
-
-      </div>
+      <NotebookTags tags={AIElement.tags} />
 
     </div>
-  )
+  );
 }
