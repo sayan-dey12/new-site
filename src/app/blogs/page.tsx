@@ -105,31 +105,8 @@ export default async function BlogsPage() {
 
           <HeroBlogs latest = {initialPage.blogs[0]}/>
 
-          {/* Search */}
-          <div className="mt-8">
-            <input
-              type="search"
-              aria-label="Search articles"
-              placeholder="Search articles..."
-              className="
-                notebook-input
-                w-full
-                max-w-md
-                px-4
-                py-3
-                outline-none
-                focus-visible:ring-2
-                focus-visible:ring-ring
-              "
-            />
-          </div>
-
         </section>
 
-        {/* Featured Articles */}        
-          <section>
-            <FeaturedSection blog={featuredBlog ? { ...featuredBlog, authorName: "Sayan Dey" } : undefined} />
-          </section>
         
 
         {/* Blog Grid */}
